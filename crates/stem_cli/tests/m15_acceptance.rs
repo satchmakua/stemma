@@ -144,8 +144,8 @@ fn the_two_cultures_elaborate_and_lack_opposite_meanings() {
 
     // **The inversion that answers DESIGN §7.5.** That section worried about a
     // desert language being forced to coin a word for ice. Here the desert language
-    // *has* one — its speakers trade north, which M12 recorded as the user's
-    // counter-argument — and the tropical island language does not. The ecology
+    // *has* one — its speakers trade north, which M12 recorded as the answer to that
+    // worry — and the tropical island language does not. The ecology
     // decides, and the decision is on the record either way.
     assert_eq!(
         counts(&desert, &desert_lexicon, "ICE"),

@@ -1085,7 +1085,7 @@ A proposal is an envelope with three parts, and they stay apart:
 (
     id: "raising_and_voicing",
     target: "proto_asterian",
-    provenance: (author: "claude-opus-5", method: "from `stemma brief`"),
+    provenance: (author: "example-model", method: "from `stemma brief`"),
     rationale: "Two changes: one that destroys a contrast and one that creates one. …",
     artefact: rules(( id: "rules_raising", name: "…", rules: [ … ] )),
 )
@@ -1111,7 +1111,7 @@ stemma review out/proto.ron --proposal fixtures/proposal_raising.ron
 ```
 Proposal `raising_and_voicing` — for proto_asterian
   `rules_raising` — 2 rule(s)  ·  a sound-change rule set
-  written by claude-opus-5 (from `stemma brief`)
+  written by example-model (from `stemma brief`)
 
   ── the proposer's own words, not the engine's ──
   │ Two changes: one that destroys a contrast and one that creates one.

@@ -1,11 +1,10 @@
 // A proposal the engine ACCEPTS — the M22 acceptance fixture.
 //
-// PROVENANCE, STATED PLAINLY: this file was written by Claude (Opus 5) against the
-// output of `stemma brief fixtures/proto_asterian.ron --for rules`, during
-// M22. That is not a dramatisation of what a model might produce — it is
-// what one did produce, working from the briefing, and it is labelled so because a
-// fixture claiming a provenance it does not have would be the exact dishonesty this
-// milestone exists to prevent.
+// An example proposal, in the shape a model returns when it is handed
+// `stemma brief fixtures/proto_asterian.ron --for rules`. The `author` below is a
+// placeholder, and deliberately so: nothing in the pipeline knows or cares who wrote a
+// proposal, and a fixture that made the outcome depend on its author would be testing
+// the one thing the gate must never do.
 //
 // AND THE FIRST DRAFT WAS WRONG, which is worth recording. It proposed velar
 // palatalization — /k/ fronting to /t/ before a front vowel — and the rationale argued
@@ -31,7 +30,7 @@
     target: "proto_asterian",
 
     provenance: (
-        author: "claude-opus-5",
+        author: "example-model",
         method: "from `stemma brief fixtures/proto_asterian.ron --for rules`",
     ),
 

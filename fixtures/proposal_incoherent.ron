@@ -1,8 +1,8 @@
 // A proposal the engine REFUSES — the other half of the M22 acceptance.
 //
-// PROVENANCE: written by Claude (Opus 5), deliberately, to be the failure this
-// milestone exists to catch. It is not a strawman — it is the failure mode of fluency
-// without grounding, and it is the one I would most plausibly produce by accident.
+// Written deliberately to be the failure this milestone exists to catch. It is not a
+// strawman — it is the failure mode of fluency without grounding, and the one a model
+// working from the briefing is most likely to produce by accident.
 //
 // READ THE RATIONALE FIRST, AND THE RULE SECOND.
 //
@@ -33,7 +33,7 @@
     target: "proto_asterian",
 
     provenance: (
-        author: "claude-opus-5",
+        author: "example-model",
         method: "from `stemma brief fixtures/proto_asterian.ron --for rules`",
     ),
 

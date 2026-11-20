@@ -22,7 +22,8 @@
 //!
 //! # The two fixtures
 //!
-//! Both were written by a model (Claude Opus 5) from `stemma brief`, and say so.
+//! Both are example proposals in the shape a model returns from `stemma brief`. Their
+//! `author` is a placeholder, because the pipeline must not care who wrote one.
 //!
 //! - `proposal_raising.ron` is accepted: a merger and a split, two ordinary changes.
 //! - `proposal_incoherent.ron` is refused, and refused for the *interesting* reason.
@@ -75,8 +76,12 @@ fn proposal(name: &str) -> Proposal {
 }
 
 /// The accepted one, on disk, so the CLI can be pointed at a language with a lexicon.
-fn proto_on_disk() -> String {
-    let path = std::env::temp_dir().join("stemma_m22_proto.ron");
+///
+/// **`tag` keeps each caller's file its own.** These tests run on parallel threads and
+/// shell out to `stemma` against the file; a shared path lets one test's save truncate
+/// it under another's subprocess, which is a failure that appears one run in three.
+fn proto_on_disk(tag: &str) -> String {
+    let path = std::env::temp_dir().join(format!("stemma_m22_proto_{tag}.ron"));
     stem_io::save(&path, &proto()).expect("saves");
     path.display().to_string()
 }
@@ -186,7 +191,7 @@ fn the_proposers_prose_is_labelled_as_prose_and_never_stored() {
     // Printed, fenced, and attributed to the proposer rather than the engine.
     let out = stdout(&stemma(&[
         "review",
-        &proto_on_disk(),
+        &proto_on_disk("prose"),
         "--proposal",
         fixture("proposal_raising.ron").to_str().expect("path"),
     ]));
@@ -208,12 +213,26 @@ fn the_proposers_prose_is_labelled_as_prose_and_never_stored() {
     stem_io::save(&saved, &daughter).expect("saves");
     let text = std::fs::read_to_string(&saved).expect("readable");
 
-    for leak in [
+    // Probes drawn from the RATIONALE and the PROVENANCE only, never the artefact: the
+    // artefact's rule names are supposed to reach the language, and the prose is not.
+    let probes = [
         "phonemic merger and phonemic split",
-        "I want to be plain",
+        "it is a MERGER",
         "least sure of",
-        "claude-opus-5",
-    ] {
+        "example-model",
+    ];
+
+    // Each probe must actually be in the proposal. A leak check for a phrase the
+    // proposal never contained passes vacuously — and one did: "I want to be plain"
+    // outlived the first draft of this fixture into a rewrite that no longer said it.
+    for probe in probes {
+        assert!(
+            proposal.rationale.contains(probe) || proposal.provenance.author == probe,
+            "`{probe}` is not in the proposal, so checking it is absent proves nothing"
+        );
+    }
+
+    for leak in probes {
         assert!(
             !text.contains(leak),
             "`{leak}` reached the language file; the rationale must stay in the \
@@ -303,7 +322,7 @@ fn a_review_never_disagrees_with_what_accepting_would_do() {
 /// prose.
 #[test]
 fn the_exit_code_says_whether_the_proposal_was_accepted() {
-    let path = proto_on_disk();
+    let path = proto_on_disk("exit_code");
     let good = stemma(&[
         "review",
         &path,
@@ -327,7 +346,7 @@ fn the_exit_code_says_whether_the_proposal_was_accepted() {
 fn accepting_without_an_output_path_writes_nothing() {
     let out = stdout(&stemma(&[
         "accept",
-        &proto_on_disk(),
+        &proto_on_disk("no_out"),
         "--proposal",
         fixture("proposal_raising.ron").to_str().expect("path"),
         "--id",

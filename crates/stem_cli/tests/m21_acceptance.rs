@@ -284,7 +284,7 @@ fn the_spelling_could_not_keep_up_with_the_pronunciation() {
         "and real words are affected, not just the inventory"
     );
 
-    let out = stdout(&stemma(&["scripts", &write_late()]));
+    let out = stdout(&stemma(&["scripts", &write_late("scripts")]));
     assert!(
         out.contains("the language moved on: no sign for"),
         "`stemma scripts` reports the gap: {out}"
@@ -354,7 +354,7 @@ fn the_same_script_had_not_drifted_before_the_sound_changes_ran() {
 /// deferred list is down to one.
 #[test]
 fn the_script_history_row_finally_scores() {
-    let out = stdout(&stemma(&["profile", &write_late()]));
+    let out = stdout(&stemma(&["profile", &write_late("profile")]));
 
     assert!(out.contains("Script history"), "{out}");
     assert!(
@@ -526,7 +526,7 @@ fn an_ambiguous_glyph_id_is_refused_rather_than_guessed() {
 /// Two runs, byte for byte (§9.4). No map on the way to the page.
 #[test]
 fn tracing_the_same_glyph_twice_produces_identical_bytes() {
-    let path = write_late();
+    let path = write_late("trace");
     let first = stemma(&["glyph-trace", &path, "g_w", "--script", "kirran"]);
     let second = stemma(&["glyph-trace", &path, "g_w", "--script", "kirran"]);
     assert_eq!(first.stdout, second.stdout);
@@ -535,10 +535,13 @@ fn tracing_the_same_glyph_twice_produces_identical_bytes() {
 
 /// Builds the drifted daughter on disk once per test that needs the CLI, and returns
 /// its path. Written to the temp dir, not into the repo.
-fn write_late() -> String {
-    let proto_path = std::env::temp_dir().join("stemma_m21_proto.ron");
-    let late_path = std::env::temp_dir().join("stemma_m21_late.ron");
-    stem_io::save(&proto_path, &proto()).expect("saves");
-    stem_io::save(&late_path, &late()).expect("saves");
-    late_path.display().to_string()
+///
+/// **`tag` keeps each caller's file its own.** Cargo runs these tests on parallel
+/// threads, and three of them shell out to `stemma` against this file. With one fixed
+/// path, one test's save truncated the file while another's subprocess was reading it,
+/// and the suite failed on roughly one run in three.
+fn write_late(tag: &str) -> String {
+    let path = std::env::temp_dir().join(format!("stemma_m21_late_{tag}.ron"));
+    stem_io::save(&path, &late()).expect("saves");
+    path.display().to_string()
 }

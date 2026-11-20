@@ -14,7 +14,7 @@ this ADR's scope fence.
 
 Two decisions were open: what to build it with, and how it relates to the engine.
 
-The user's constraint on the first: **something that runs outside a browser, from the
+The constraint on the first: **something that runs outside a browser, from the
 desktop.**
 
 ## Decision
