@@ -211,7 +211,9 @@ impl Validate for Lexicon {
 
         let mut seen_ids: BTreeMap<&str, usize> = BTreeMap::new();
         let mut seen_sets: BTreeMap<&str, usize> = BTreeMap::new();
-        let mut seen_concepts: BTreeMap<&str, usize> = BTreeMap::new();
+        // Each concept's entries, by their glosses: what tells a synonym from a
+        // distinction the language draws on purpose (see the check below).
+        let mut seen_concepts: BTreeMap<&str, Vec<&[String]>> = BTreeMap::new();
 
         for entry in &self.entries {
             if entry.id.is_empty() {
@@ -288,7 +290,10 @@ impl Validate for Lexicon {
             *seen_ids.entry(entry.id.as_str()).or_default() += 1;
             *seen_sets.entry(entry.cognate_set.as_str()).or_default() += 1;
             if let Some(key) = &entry.concept {
-                *seen_concepts.entry(key.as_str()).or_default() += 1;
+                seen_concepts
+                    .entry(key.as_str())
+                    .or_default()
+                    .push(&entry.glosses);
             }
         }
 
@@ -321,8 +326,16 @@ impl Validate for Lexicon {
             );
         }
 
-        // Synonymy is real.
-        for (concept, count) in seen_concepts.iter().filter(|&(_, &n)| n > 1) {
+        // Synonymy is real. But several words under one concept are not synonyms
+        // when each names its own sense: that is M15's elaboration (a culture that
+        // tells three winds apart), and calling it synonymy would report the
+        // distinction the author declared as if it were an accident. Words are
+        // synonyms only when nothing on the entries tells them apart.
+        for (concept, glosses) in &seen_concepts {
+            let count = glosses.len();
+            if count < 2 || distinguished(glosses) {
+                continue;
+            }
             report.push(
                 Issue::new(
                     Severity::Warning,
@@ -335,6 +348,16 @@ impl Validate for Lexicon {
 
         report
     }
+}
+
+/// Whether every entry under one concept carries a gloss of its own, and no two
+/// carry the same one: a set of declared senses rather than a set of synonyms.
+fn distinguished(glosses: &[&[String]]) -> bool {
+    glosses.iter().all(|g| !g.is_empty())
+        && glosses
+            .iter()
+            .enumerate()
+            .all(|(i, g)| glosses[..i].iter().all(|earlier| earlier != g))
 }
 
 /// The cross-check that needs both halves of the language.
