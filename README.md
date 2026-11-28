@@ -1,92 +1,69 @@
 # Stemma
 
-> A scientific language-evolution workbench: grow, fork, and trace fictional languages.
+> A workbench for evolving constructed languages: grow them, fork them, and trace any word back to where it came from.
 
-Stemma treats a constructed language as an evolving organism rather than a word
-list. You define a proto-language, apply historically plausible sound changes over
-simulated centuries, fork it into daughter languages, and then ask any word in any
-descendant *why it looks the way it does* — and get a real answer, rule by rule,
-back to the proto-form.
+Stemma treats a constructed language as something that evolves, not as a word list. You
+define a proto-language, run historically plausible sound changes over simulated
+centuries, fork it into daughter languages, and then ask any word in any descendant
+*why it looks the way it does*. You get a real answer, rule by rule, back to the
+proto-form.
 
-The name comes from textual criticism: a *stemma* is the reconstructed family tree
-showing how surviving manuscripts descend from a lost original. That is exactly
-this program's core data structure.
+![stemma trace: the word for "star" from proto *takala to modern taɣal, rule by rule](docs/img/trace.svg)
 
-**Status:** **every planned milestone is complete (M0–M24)** — the diachronic kernel runs end to
-end. Languages get a feature-based phonology,
-generate seeded roots, undergo ordered sound change, fork into daughters with their
-own histories, and line up in a comparative cognate table; `stemma demo` tells the
-whole story as one Markdown document, and `stemma profile` scores a language
-against real typological ranges without policing it. Morphology landed at M8:
-`stemma paradigm` shows a regular suffix **split into irregular allomorphs by an
-ordered sound change**. And meaning now has a history too — `stemma drift` makes a
-word come to mean something new on one branch while its sisters keep the old sense,
-**without breaking the cognate row that proves they are the same etymon**. And M10
-made the rules readable: a `.sc` file writes sound changes in a plain syntax and
-produces **byte-identical** output to the hand-built structs, so the notation is a
-front end and can never become a second engine. And M11 added `stemma-ui`, a native
-desktop window — no browser, one self-contained binary — that shows any word's full
-history and the daughters side by side. Phase 3 then made the languages *believable*:
-M13 grew the built-in concept list from 103 meanings to **673**, append-only, so
-every language coined before it comes back byte-for-byte identical; and M14 gave a
-big vocabulary an **etymology** — `stemma derive` turns 673 roots into ~4,000 words
-by compounding and productive affixation, then a sound change erodes `wikikippa`
-"blood-debt" into `wiiipp`, which contains neither part, **and the trace still names
-both**. M15 closed the phase by modelling *why* a language has the words it has: two
-fixtures over one phonology and one seed coin `star` as the same word and differ only
-where their cultures do — and every meaning a people lacks is printed with the reason.
-And M16 turned the explorer into an editor: change a gloss, add a word, declare a
-concept or reorder a rule set, in the window or from the command line — both go
-through **one library call**, so the two front ends produce byte-identical files and
-cannot drift apart. M17 opened Phase 5 with the grammar: `stemma grammar` prints
-§7.4's parameters as a readable sketch and tells you whether the combination is a
-common one — **without refusing it**, and without inventing a statistic to sound
-authoritative. And M18 produced **the first sentence**: `stemma say` puts a
-proposition through a language's own grammar, and the same proposition through two
-grammars built on one phonology and one seed comes out in a different order with
-different case marking — because the grammars differ, not the words. And M19 closed
-the phase by making grammar itself historical: two ordinary sound changes erode a
-language's case endings, and Stemma **finds** that the marking is gone, applies the
-consequence its author proposed, and records the sound change that caused it — a rule
-name nobody wrote down. **M20 opened Phase 6** by giving a language a way to be
-written down: one phonology under three scripts, and `stemma write` renders a word in
-any of them **and says what did not reach the page**. The alphabet writes `sosem` and
-can be read back exactly; the abjad writes `SSM` and cannot — which is what an abjad
-is, not a bug in it — and the logography writes `★`, one sign for the meaning and
-none of the sounds. A script is allowed to lose things; what Stemma is not allowed to
-do is hide it. And **M21 closed the phase** by giving the spelling a history of its
-own: `stemma glyph-trace` walks a sign back through §7.6's chain — pictogram, logogram,
-silent determinative, rebus, letter — and then two ordinary sound changes that have
-never heard of the script leave four letters writing sounds nobody says any more.
-Stemma **finds** that, from the word list, and §17's script-history row finally scores.
-And **M22 let a model in, on the tool's terms**: `stemma brief` writes everything a
-model needs to know about a language, and what comes back is a *proposal* — a rule set
-in the same format a person writes, which the engine applies or refuses by the ordinary
-code path. There is no model in the process, no API key, no network; the boundary *is*
-the enforcement. A proposal whose prose is impeccable and whose formalism is incoherent
-gets refused whole, and the reasoning that argued for it is printed as prose and never
-stored in the language. And **M23 opened the last phase** by asking what a speaker
-actually *is*: a species with no vocal tract and a bioluminescent channel is a valid
-language, and Stemma says — subsystem by subsystem, with reasons — which of its own
-machinery has nothing to offer it, instead of handing a creature that speaks in light a
-five-vowel system. §17's last deferred dimension finally scores. And **M24 closed the
-roadmap** by generalising a phoneme to a **channel signal**: the Kethi got six pulses of
-light, an ordered signal change ran over them, and `stemma trace` printed the derivation
-— *through the untouched engine*. `apply_rules` never learned that light exists, because
-it never asked what produced a segment; a vocal tract lives entirely in which contrastive
-dimensions a unit values. Every vocal fixture is byte-identical afterwards. 845 tests
-pass, and every step is deterministic and traced.
+The name comes from textual criticism. A *stemma* is the reconstructed family tree that
+shows how surviving manuscripts descend from a lost original, and that's exactly this
+program's core data structure.
 
-The roadmap is finished; its "Beyond" list is what remains. See
-[ROADMAP.md](ROADMAP.md) for the plan and
-[docs/GUIDE.md](docs/GUIDE.md) for how to use what exists.
+**Status:** every planned milestone is done (M0-M24), with 845 tests passing. Every step
+is deterministic and traced. What's left is the "Beyond" list in
+[ROADMAP.md](ROADMAP.md), and [docs/GUIDE.md](docs/GUIDE.md) covers how to use what
+exists.
+
+## What it can do
+
+- **Sound change.** Languages get a feature-based phonology, generate seeded roots, go
+  through ordered sound changes and fork into daughters with their own histories. Rules
+  are written in a plain `.sc` syntax.
+- **Tracing.** `stemma trace` shows any word's full derivation, and `stemma demo` tells
+  the whole story as one Markdown document.
+- **Comparison.** Daughters line up in a comparative cognate table. `stemma profile`
+  scores a language against real typological ranges without policing it.
+- **Morphology.** `stemma paradigm` shows a regular suffix split into irregular
+  allomorphs by an ordered sound change.
+- **Meaning.** `stemma drift` makes a word come to mean something new on one branch
+  while its sisters keep the old sense, without breaking the cognate row that shows
+  they're the same word.
+- **Vocabulary.** There's a built-in list of 673 concepts, and `stemma derive` turns 673
+  roots into about 4,000 words by compounding and affixation. Sound change then erodes
+  `wikikippa` "blood-debt" into `wiiipp`, which contains neither part, and the trace
+  still names both. A culture model decides which meanings a people has words for, and
+  prints the reason for every one it lacks.
+- **Grammar.** `stemma grammar` prints a language's grammar as a readable sketch and
+  says whether the combination is a common one, without refusing it. `stemma say` puts
+  a proposition through a language's own grammar. Grammar has a history too: when sound
+  changes erode the case endings, Stemma finds that the marking is gone and records the
+  sound change that caused it.
+- **Writing systems.** One phonology under three scripts (alphabet, abjad, logography).
+  `stemma write` renders a word in any of them and says what didn't reach the page, and
+  `stemma glyph-trace` walks a sign back through its history, from pictogram to letter.
+- **Non-human speakers.** A species with no vocal tract and a bioluminescent channel is
+  a valid language. Stemma says which of its own machinery has nothing to offer it, and
+  the same engine runs sound change over pulses of light.
+- **An editor.** `stemma-ui` is a native desktop window (no browser, one self-contained
+  binary) that shows any word's history and the daughters side by side, and lets you
+  edit glosses, words, concepts and rules. The window and the command line go through
+  the same library call, so they can't drift apart.
+- **LLM proposals, on the tool's terms.** `stemma brief` writes up everything a model
+  needs to know about a language. What comes back is a *proposal*: a rule set in the
+  same format a person writes, which the engine applies or refuses through the ordinary
+  code path. There's no model in the process, no API key and no network.
 
 ---
 
 ## Run it
 
 **Prerequisites:** Rust ≥ 1.88 with the 2024 edition (check: `cargo --version`).
-Install from [rustup.rs](https://rustup.rs) if needed. No other dependencies — no
+Install from [rustup.rs](https://rustup.rs) if needed. No other dependencies: no
 database, no Node, no system libraries.
 
 ```bash
@@ -94,7 +71,7 @@ database, no Node, no system libraries.
 ```
 
 That is the fastest way in. For the command-by-command version, see
-**[docs/GUIDE.md](docs/GUIDE.md)** — the user's guide.
+**[docs/GUIDE.md](docs/GUIDE.md)**, the user's guide.
 
 To poke at it from the terminal instead:
 
@@ -103,7 +80,7 @@ cargo build --workspace                                    # once
 cargo run -p stem_cli -- validate fixtures/proto_asterian.ron
 ```
 
-> **A note on the fixtures.** `proto_asterian.ron` has **no vocabulary** — it is an
+> **A note on the fixtures.** `proto_asterian.ron` has **no vocabulary**. It is an
 > inventory and a set of root shapes. `asterian_attested.ron` has **nine** words, and
 > is a *test fixture*: each word is there to prove one engine behaviour. A language
 > with a dictionary is something you **generate** (`new-lexicon`, or just run the
@@ -118,7 +95,7 @@ Proto-Asterian (proto_asterian) — 15 phonemes (10C/5V), proto, seed 42
 ✓ no issues
 ```
 
-Try the failure path too — `fixtures/invalid_no_vowels.ron` is a deliberately
+Try the failure path too. `fixtures/invalid_no_vowels.ron` is a deliberately
 broken language, and validation reports all of its faults in one pass rather than
 stopping at the first:
 
@@ -136,7 +113,7 @@ cargo run -p stem_cli -- validate fixtures/invalid_no_vowels.ron
 ```
 
 Note the grading: `✗` blocks the pipeline, `!` is a typological warning, `·` is a
-note. Unusual languages are flagged, not rejected — the tool guides the creator
+note. Unusual languages are flagged, not rejected. The tool guides the creator
 rather than policing them.
 
 ### Grow some words
@@ -151,7 +128,7 @@ milkonet  meyisa  liwa  los  leknikik  sinsa
 ```
 
 Every stochastic step is seeded, so **the same file and seed always produce the
-same words** — run it twice and diff the output. That is a hard constraint, not a
+same words**. Run it twice and diff the output. That is a hard constraint, not a
 nicety: a language you generated last year has to still be the same language today
 ([ADR-0005](docs/adr/0005-rng-and-determinism.md) explains the lengths that takes).
 
@@ -189,13 +166,13 @@ cargo run -p stem_cli -- export-md out/proto.ron
 | nak | /nak/ | bark | noun | `BARK` | `w_0003` | `cog_proto_asterian_0003` |
 ```
 
-One word per meaning, drawn from a built-in list of **673 concepts** — the Swadesh
+One word per meaning, drawn from a built-in list of **673 concepts**: the Swadesh
 1955 hundred with their Concepticon anchors, three the design's own worked examples
 need, and a core vocabulary organised by the semantic fields of Buck's *Dictionary of
 Selected Synonyms* (kinship, weather, the body, food, dwelling, motion, quantity,
 time, emotion, speech, war, law, religion…). The list is **append-only**: the
-original 103 are still at positions 1–103, so a language coined before it grew comes
-back byte-for-byte identical. Declare anything it lacks in your own genome — see
+original 103 are still at positions 1 to 103, so a language coined before it grew comes
+back byte-for-byte identical. Declare anything it lacks in your own genome, see
 [docs/GUIDE.md](docs/GUIDE.md).
 
 `export-csv` writes the same data as a [CLDF](https://cldf.clld.org/)-shaped
@@ -242,19 +219,19 @@ cargo run -p stem_cli -- trace out/early_asterian.ron w_0001
 ```
 
 This is the design's north star working end to end: a word looks strange *for a
-reason*, and the reason is on record. Note what happened at step 0 — the language
+reason*, and the reason is on record. Note what happened at step 0: the language
 had no /ɡ/, so applying `[+voice]` to /k/ **created a phoneme**, named from a
 compiled-in reference table. Rules are written over features, never letters:
 "voiceless stops voice between vowels" is one rule, and whether it produces a
 declared phoneme, a different declared phoneme, or a brand-new one is worked out
-per site. Ordering is real, too — the fixture's `*taka` becomes `tag` under the
+per site. Ordering is real, too. The fixture's `*taka` becomes `tag` under the
 declared order but `tak` with the rules swapped, which is the classic
 bleeding/counterbleeding contrast from historical linguistics.
 
 ### Inflect it, then let a sound change make it irregular
 
-Morphology (M8) is where the engine pays off twice. A paradigm inflects **regularly**
-— one suffix, attached to every stem. Then an ordinary sound change fires in some
+Morphology (M8) is where the engine pays off twice. A paradigm inflects **regularly**:
+one suffix, attached to every stem. Then an ordinary sound change fires in some
 cells' environments and not others, and the regular suffix splits into irregular
 allomorphs, with each cell's trace explaining exactly why.
 
@@ -286,14 +263,14 @@ Exponents:
 ```
 
 The suffix `/-ka/` voiced to `/-ɡa/` between vowels (after the vowel-final stems
-`tira`, `mena`) but stayed `/-ka/` after a consonant (`tan`, `sul`) — the `/k/`
+`tira`, `mena`) but stayed `/-ka/` after a consonant (`tan`, `sul`). The `/k/`
 there is not intervocalic. Nothing declared the paradigm irregular; the irregularity
 *fell out of* an ordered sound change, and `stemma trace out/number_early.ron w_0002`
 walks the plural of `tira` back through the exact rule that split it.
 
-### Let a meaning drift — without losing the family thread
+### Let a meaning drift without losing the family thread
 
-Sound change moves *forms*. Semantic drift (M9) moves *meanings* — and the two are
+Sound change moves *forms*. Semantic drift (M9) moves *meanings*, and the two are
 independent. A word can come to mean something completely new on one branch while
 its sisters keep the old sense, and the comparative table still shows them together,
 because the table joins by **ancestry**, not by meaning.
@@ -310,7 +287,7 @@ meaning  asterian_attested  coastal  coastal_modern  highland
 star     *takala            taal     taal "omen"     tagal
 ```
 
-The form `taal` is **identical** between the two Coastal stages — only the meaning
+The form `taal` is **identical** between the two Coastal stages. Only the meaning
 moved. All four cells are the same cognate set, which is why they share a row.
 `stemma trace-word out/coastal_modern.ron omen` then prints the whole story, both
 halves:
@@ -339,7 +316,7 @@ halves:
   means      omen, royal sign      sn_omen, sn_royal_sign
 ```
 
-Drift never touches `cognate_set`, `concept`, or the phonemic form — it writes
+Drift never touches `cognate_set`, `concept`, or the phonemic form. It writes
 meaning and only meaning. That separation is what lets a dictionary say *this word
 descends from `*takala` and no longer means "star"* without contradiction.
 
@@ -367,11 +344,11 @@ cognate coverage — asterian_attested: 9 sets, 3 descendants, 9/9 present in al
 ```
 
 `*takala` "star" comes out **taal** on the coast, **tagal** in the highlands, and
-**tala** by the river — three languages, one ancestor, and the whole descent is on
+**tala** by the river. Three languages, one ancestor, and the whole descent is on
 record. The cognate ids are *copied* across every fork, never re-minted, which is
 what lets `family` prove all nine sets survive into all three daughters; run
 `stemma trace out/coastal.ron w_0001` to watch one word's chain walk back to
-`*takala`. Descent is read from each file's `parent` field — nothing about the
+`*takala`. Descent is read from each file's `parent` field, and nothing about the
 family tree is stored anywhere, so it can never fall out of sync with the
 languages themselves.
 
@@ -394,13 +371,13 @@ mother   *mikala            mial     migal     miala
 ```
 
 This is the comparative method's core table: each row is one meaning, each column a
-language, and the reflexes line up because they descend from one proto-word — the
+language, and the reflexes line up because they descend from one proto-word, the
 `*`-marked reconstruction in the reference column. The join is by *shared ancestry*
 (cognate set), never by the meaning label, so a word whose sense later drifts still
 sits in its own row. Note `king`: it resolves to `*rekan` through the word's gloss,
 even though that word's underlying concept is "man" (the etymology the eventual
 semantic layer will model). `stemma trace-word <file> <meaning>` is `trace` by
-meaning instead of by id — the same derivation ledger, reached by what a word
+meaning instead of by id. It's the same derivation ledger, reached by what a word
 *means*.
 
 ### See it all at once
@@ -409,12 +386,12 @@ meaning instead of by id — the same derivation ledger, reached by what a word
 cargo run -p stem_cli -- demo --out output/demo.md
 ```
 
-`stemma demo` needs no arguments and no files on disk — it grows the whole
+`stemma demo` needs no arguments and no files on disk. It grows the whole
 Asterian family from a compiled-in proto and three rule histories, then writes
 "Growing a Language Family in 90 Seconds" as one self-contained Markdown document:
 the proto glossary, each daughter's sound-change history, the comparative cognate
-table, and five full etymologies from `*takala → taal` to `*mikala → miala`. It is
-deterministic — two runs are byte-identical — and honest: it shows the engine's
+table, and five full etymologies from `*takala` to `taal`, through to `*mikala` to `miala`. It is
+deterministic (two runs are byte-identical) and honest: it shows the engine's
 real forms and names what is still ahead rather than faking it. This is the
 Phase 1 capstone. (The exact bytes are pinned as a snapshot at
 [`crates/stem_export/tests/golden/family_demo.md`](crates/stem_export/tests/golden/family_demo.md).)
@@ -430,7 +407,7 @@ Phase 1 capstone. (The exact bytes are pinned as a snapshot at
 | `stemma features <file>` | Show each phoneme's resolved feature matrix |
 | `stemma profile <file>` | Print the §17 plausibility profile: scored typological dimensions plus the report |
 | `stemma grammar <file>` | Print §7.4's parameters as a sketch, with the typological harmony of the combination (M17) |
-| `stemma culture <file>` | Say *why* this language has the vocabulary it has — its elaborations, and every gap with its reason (M15) |
+| `stemma culture <file>` | Say *why* this language has the vocabulary it has: its elaborations, and every gap with its reason (M15) |
 | `stemma embodiment <file>` | Describe the speakers' body and channels, and which of Stemma's machinery applies to them (M23) |
 | `stemma scripts <file>` | List its writing systems, what each carries, and how far each has fallen behind the language (M20, M21) |
 
@@ -441,7 +418,7 @@ Phase 1 capstone. (The exact bytes are pinned as a snapshot at
 | `stemma generate-roots <file>` | Generate root words (`--count`, `--seed`, `--ipa`) |
 | `stemma new-lexicon <file>` | Coin one word per concept (`--seed`, `--concepts`, `--out`) |
 | `stemma derive <file>` | Coin new words out of the words already there: compounds and productive affixation (M14) |
-| `stemma inflect <file> --paradigm <id>` | Materialise a paradigm's cells into the lexicon — the regular forms (M8) |
+| `stemma inflect <file> --paradigm <id>` | Materialise a paradigm's cells into the lexicon (the regular forms, M8) |
 
 **Change it over time**
 
@@ -449,7 +426,7 @@ Phase 1 capstone. (The exact bytes are pinned as a snapshot at
 |---|---|
 | `stemma apply-rules <file>` | Apply an ordered rule set, producing a descendant language |
 | `stemma drift <file> --drift <f>` | Apply authored semantic shifts, producing a language with new *meanings* (M9) |
-| `stemma shift <file> --changes <f>` | Apply proposed syntactic changes — each one the engine verifies before it fires (M19) |
+| `stemma shift <file> --changes <f>` | Apply proposed syntactic changes. The engine verifies each one before it fires (M19) |
 | `stemma fork <parent>` | Fork a daughter (`--id`, `--name`, `--rules`, `--years`, `--out`) |
 
 **Ask why**
@@ -478,7 +455,7 @@ Phase 1 capstone. (The exact bytes are pinned as a snapshot at
 | `stemma demo` | Write the "Growing a Language Family in 90 Seconds" document (`--out`) |
 | `stemma-ui [files…]` | Open the desktop explorer: trace a word, compare daughters, edit behind Save (M11, M16) |
 
-**Edit, and check an authored file** — every edit goes through one library call, so the
+**Edit, and check an authored file.** Every edit goes through one library call, so the
 window and the command line produce byte-identical files (M16).
 
 | Command | What it does |
@@ -505,7 +482,7 @@ window and the command line produce byte-identical files (M16).
 
 ## Language files
 
-Languages are plain RON files you can read, diff, and edit by hand — see
+Languages are plain RON files you can read, diff, and edit by hand, see
 [`fixtures/proto_asterian.ron`](fixtures/proto_asterian.ron). There is no database
 and no opaque project format; a language is a text file, and version control works
 on it the way it works on code.
@@ -528,7 +505,7 @@ on it the way it works on code.
 )
 ```
 
-Features are stated literally — there is no class library and nothing is
+Features are stated literally. There is no class library and nothing is
 inherited, so what you read is exactly what the engine sees. A feature left out
 means **"the question does not arise"**, not "no": `/t/` above has no rounding
 value because a plain alveolar simply isn't specified for rounding. That
@@ -552,8 +529,8 @@ A good report includes:
 - Any errors pasted verbatim (the single most useful thing).
 - The language file involved, if it isn't one of the fixtures.
 
-Every milestone in [ROADMAP.md](ROADMAP.md) ends with explicit **Test** steps —
-those are the acceptance criteria, and a good place to start when something seems
+Every milestone in [ROADMAP.md](ROADMAP.md) ends with explicit **Test** steps.
+Those are the acceptance criteria, and a good place to start when something seems
 off.
 
 ---
@@ -562,13 +539,13 @@ off.
 
 | Doc | What's in it |
 |---|---|
-| [DESIGN.md](DESIGN.md) | The full design and rationale — the single source of truth. |
+| [DESIGN.md](DESIGN.md) | The full design and the reasons behind it. |
 | [ROADMAP.md](ROADMAP.md) | The milestone checklist (the plan + what's done). |
-| [`docs/adr/`](docs/adr/) | Architecture decision records — including [why the feature set is closed](docs/adr/0004-closed-feature-set.md) and [what reproducibility actually costs](docs/adr/0005-rng-and-determinism.md). |
+| [`docs/adr/`](docs/adr/) | Architecture decision records, including [why the feature set is closed](docs/adr/0004-closed-feature-set.md) and [what reproducibility actually costs](docs/adr/0005-rng-and-determinism.md). |
 
 ## Tech stack
 
-Rust (edition 2024) workspace of eight small crates — `stem_core` (IDs, errors,
+Rust (edition 2024) workspace of eight small crates: `stem_core` (IDs, errors,
 validation, seeded RNG), `stem_phonology` (features, inventory, phonotactics,
 generation), `stem_lexicon` (words, concepts, cognate sets), `stem_soundchange`,
 `stem_genome`, `stem_io` (persistence), `stem_export` (rendering), and the
@@ -577,9 +554,9 @@ JSON for interchange. Randomness is ChaCha20 with SHA-256 seed expansion and exa
 dependency pins, because reproducibility here is measured in years. No database: a
 language is a file.
 
-A desktop/web UI is planned (M11) as a second front end onto the same crates —
-deliberately not before the engine works.
+The desktop window, `stemma-ui`, is a second front end onto the same crates. I left it
+until the engine worked on purpose.
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT, see [LICENSE](LICENSE).
