@@ -1,0 +1,231 @@
+// Proto-Vael: the language of the twilight ring.
+//
+// The Vael live on a tidally locked world. One face burns under a sun that never
+// moves; the other is frozen in a night that never ends; between them runs the ring,
+// a band of permanent dusk a few hundred miles wide, and that is where people live.
+//
+// Nothing here rises or sets. There is no day, no year, no season, and the sun is not
+// an event but a DIRECTION: it sits on one horizon, always the same one, and every
+// shadow in the world points the other way. The culture profile below says what that
+// does to a vocabulary, and every gap it leaves is printed with its reason.
+//
+// THREE PEOPLES LEAVE THE RING, and each takes the language somewhere different:
+//
+//   rules_dayward.sc    toward the burning side: a lenition chain shift
+//   rules_nightward.sc  toward the dark: i-umlaut, made permanent when its trigger dies
+//   rules_ringward.sc   the ones who stayed: palatalization, then glide loss
+//
+// Everything about the daughters is produced by those rule files running over this
+// language. Nothing in any daughter is written by hand.
+(
+    id: "proto_vael",
+    name: "Proto-Vael",
+    seed: 7777,
+
+    // Thirteen consonants and five vowels. Every row is a full feature bundle (rules
+    // match features, never letters), and the voiced stops are written to match the
+    // engine's reference rows exactly, which is what lets the day-ward branch lenite
+    // them into fricatives the language did not have.
+    phonemes: [
+        (id: "ph_p", ipa: "p", kind: consonant, frequency_weight: 18,
+         features: ["-syllabic", "+consonantal", "-sonorant", "-approximant", "-continuant", "-nasal", "-lateral", "-trill", "-voice", "+labial", "-coronal", "-dorsal", "-round"]),
+        (id: "ph_t", ipa: "t", kind: consonant, frequency_weight: 32,
+         features: ["-syllabic", "+consonantal", "-sonorant", "-approximant", "-continuant", "-nasal", "-lateral", "-trill", "-voice", "-labial", "+coronal", "-dorsal"]),
+        (id: "ph_k", ipa: "k", kind: consonant, frequency_weight: 30,
+         features: ["-syllabic", "+consonantal", "-sonorant", "-approximant", "-continuant", "-nasal", "-lateral", "-trill", "-voice", "-labial", "-coronal", "+dorsal", "+high", "-low", "+back", "-round"]),
+        (id: "ph_b", ipa: "b", kind: consonant, frequency_weight: 14,
+         features: ["-syllabic", "+consonantal", "-sonorant", "-approximant", "-continuant", "-nasal", "-lateral", "-trill", "+voice", "+labial", "-coronal", "-dorsal", "-round"]),
+        (id: "ph_d", ipa: "d", kind: consonant, frequency_weight: 20,
+         features: ["-syllabic", "+consonantal", "-sonorant", "-approximant", "-continuant", "-nasal", "-lateral", "-trill", "+voice", "-labial", "+coronal", "-dorsal"]),
+        (id: "ph_g", ipa: "\u{0261}", romanization: "g", kind: consonant, frequency_weight: 14,
+         features: ["-syllabic", "+consonantal", "-sonorant", "-approximant", "-continuant", "-nasal", "-lateral", "-trill", "+voice", "-labial", "-coronal", "+dorsal", "+high", "-low", "+back", "-round"]),
+
+        (id: "ph_m", ipa: "m", kind: consonant, frequency_weight: 30,
+         features: ["-syllabic", "+consonantal", "+sonorant", "-approximant", "-continuant", "+nasal", "-lateral", "-trill", "+voice", "+labial", "-coronal", "-dorsal", "-round"]),
+        (id: "ph_n", ipa: "n", kind: consonant, frequency_weight: 40,
+         features: ["-syllabic", "+consonantal", "+sonorant", "-approximant", "-continuant", "+nasal", "-lateral", "-trill", "+voice", "-labial", "+coronal", "-dorsal"]),
+        (id: "ph_s", ipa: "s", kind: consonant, frequency_weight: 34,
+         features: ["-syllabic", "+consonantal", "-sonorant", "-approximant", "+continuant", "-nasal", "-lateral", "-trill", "-voice", "-labial", "+coronal", "-dorsal"]),
+        (id: "ph_l", ipa: "l", kind: consonant, frequency_weight: 36,
+         features: ["-syllabic", "+consonantal", "+sonorant", "+approximant", "+continuant", "-nasal", "+lateral", "-trill", "+voice", "-labial", "+coronal", "-dorsal"]),
+        (id: "ph_r", ipa: "r", kind: consonant, frequency_weight: 30,
+         features: ["-syllabic", "+consonantal", "+sonorant", "-approximant", "+continuant", "-nasal", "-lateral", "+trill", "+voice", "-labial", "+coronal", "-dorsal"]),
+        (id: "ph_w", ipa: "w", kind: consonant, frequency_weight: 20,
+         features: ["-syllabic", "-consonantal", "+sonorant", "+approximant", "+continuant", "-nasal", "-lateral", "-trill", "+voice", "+labial", "-coronal", "+dorsal", "+high", "-low", "+back", "+round"]),
+        (id: "ph_j", ipa: "j", romanization: "y", kind: consonant, frequency_weight: 15,
+         features: ["-syllabic", "-consonantal", "+sonorant", "+approximant", "+continuant", "-nasal", "-lateral", "-trill", "+voice", "-labial", "-coronal", "+dorsal", "+high", "-low", "-back", "-round"]),
+
+        (id: "ph_a", ipa: "a", kind: vowel, frequency_weight: 60,
+         features: ["+syllabic", "-consonantal", "+sonorant", "+approximant", "+continuant", "-nasal", "-lateral", "-trill", "+voice", "-labial", "-coronal", "+dorsal", "-high", "+low", "+back", "-round"]),
+        (id: "ph_e", ipa: "e", kind: vowel, frequency_weight: 40,
+         features: ["+syllabic", "-consonantal", "+sonorant", "+approximant", "+continuant", "-nasal", "-lateral", "-trill", "+voice", "-labial", "-coronal", "+dorsal", "-high", "-low", "-back", "-round"]),
+        (id: "ph_i", ipa: "i", kind: vowel, frequency_weight: 46,
+         features: ["+syllabic", "-consonantal", "+sonorant", "+approximant", "+continuant", "-nasal", "-lateral", "-trill", "+voice", "-labial", "-coronal", "+dorsal", "+high", "-low", "-back", "-round"]),
+        (id: "ph_o", ipa: "o", kind: vowel, frequency_weight: 30,
+         features: ["+syllabic", "-consonantal", "+sonorant", "+approximant", "+continuant", "-nasal", "-lateral", "-trill", "+voice", "+labial", "-coronal", "+dorsal", "-high", "-low", "+back", "+round"]),
+        (id: "ph_u", ipa: "u", kind: vowel, frequency_weight: 30,
+         features: ["+syllabic", "-consonantal", "+sonorant", "+approximant", "+continuant", "-nasal", "-lateral", "-trill", "+voice", "+labial", "-coronal", "+dorsal", "+high", "-low", "+back", "+round"]),
+    ],
+
+    // Longer words than Asterian's, and more of them vowel-initial: there is room in a
+    // three-syllable word for two sound changes to interact.
+    phonotactics: (
+        templates: [
+            (pattern: "CV",  weight: 45),
+            (pattern: "CVC", weight: 30),
+            (pattern: "V",   weight: 12),
+            (pattern: "VC",  weight: 13),
+        ],
+        syllables_per_root: [
+            (count: 1, weight: 15),
+            (count: 2, weight: 50),
+            (count: 3, weight: 35),
+        ],
+    ),
+
+    // First-syllable stress, so a final vowel is unstressed and can be lost.
+    prosody: (stress: fixed(from: left, offset: 0)),
+
+    // Two places the built-in list has no word for, and this world cannot do without.
+    // (Light needs no declaration: the list already holds it, as LIGHT_ILLUMINATION.)
+    concepts: [
+        (key: "DAYSIDE",   gloss: "the day-side",   note: "the burning half of the world: a place, sunward"),
+        (key: "NIGHTSIDE", gloss: "the night-side", note: "the frozen half, where the stars are: a place, shadow-ward"),
+    ],
+
+    // What a world with no sunrise does to a vocabulary.
+    environment: (
+        summary: "The twilight ring of a tidally locked world: permanent dusk, a sun fixed on one horizon, and no time but the time people keep.",
+        traits: [
+            (
+                id: "TWILIGHT_RING",
+                name: "The twilight ring",
+                note: "The sun has never moved. Directions are sunward and shadow-ward, and time is counted in sleeps and in generations.",
+                elaborates: [
+                    (concept: "WIND", senses: [
+                        "the cold wind that pours in from the night-side and never stops",
+                        "the hot wind off the day-side, that comes in gusts",
+                        "the still place where the two winds meet",
+                    ]),
+                    (concept: "SHADOW", senses: [
+                        "a shadow as a direction: every shadow points night-ward",
+                        "a shadow that moved, and so belongs to something alive",
+                        "the shadow of a cloud crossing the fixed sun",
+                    ]),
+                    (concept: "STAR", senses: [
+                        "a star of the night-side sky, seen only by those who walk dark-ward",
+                        "the single bright star that sits just above the shadow horizon",
+                    ]),
+                ],
+                lacks: [
+                    (concept: "YEAR",   reason: "nothing turns: the sun stands still, so there is no circle for a year to be"),
+                    (concept: "SEASON", reason: "nothing comes back; a season is a thing that returns"),
+                    (concept: "WINTER", reason: "cold here is a direction, not a time: it lies shadow-ward and stays there"),
+                    (concept: "SUMMER", reason: "as WINTER: heat is the day-side, a place one could walk to and die"),
+                    (concept: "DAWN",   reason: "the sun has never risen"),
+                    (concept: "DUSK",   reason: "everything is dusk; there is nothing for the word to tell it apart from"),
+                ],
+            ),
+        ],
+    ),
+
+    // An ergative language with OVS order: object first, agent last. OVS is one of the two
+    // rarest basic orders attested on Earth. `stemma grammar` does not flag it: harmony asks
+    // whether a language's orders agree with each other, and these do.
+    morphology: (
+        morphemes: [
+            (id: "m_erg", role: suffix, gloss: "ERG", form: (syllables: [
+                (pattern: "VC", segments: ["ph_e", "ph_n"]),
+            ])),
+            (id: "m_abs", role: suffix, gloss: "ABS", form: (syllables: [
+                (pattern: "V", segments: ["ph_a"]),
+            ])),
+        ],
+    ),
+
+    syntax: (
+        note: "Object first, then the verb, and the one who acts comes last: the deed before the doer.",
+        word_order: ovs,
+        adpositions: postpositions,
+        genitive: genitive_noun,
+        adjective: noun_adjective,
+        alignment: ergative_absolutive,
+        relative_clause: prenominal,
+        negation: affix,
+        question: particle,
+        pro_drop: yes,
+        evidentiality: two_way,
+        switch_reference: marked,
+    ),
+
+    // The ring letters: one sign per sound, and three of them still remember being
+    // pictures. Each was borrowed for the first sound of the word it drew (acrophony,
+    // the way a Semitic ox-head became the letter A). The daughters inherit this
+    // alphabet when they fork, and it was made for the proto-language's sounds only:
+    // `stemma scripts` on a daughter finds what time did to it.
+    scripts: [
+        (
+            id: "ringletters",
+            name: "The ring letters",
+            kind: alphabet,
+            note: "Cut into the stone markers that line the ring, sunward face and shadow-ward face alike.",
+            glyphs: [
+                (id: "g_p", form: "⊓"), (id: "g_b", form: "⊔"),
+                (id: "g_t", form: "⊤"), (id: "g_d", form: "⊥"),
+                (id: "g_k", form: "⋀"), (id: "g_g", form: "⋁"),
+                (id: "g_m", form: "◠"), (id: "g_n", form: "◡"),
+                (id: "g_s", form: "∿", name: "the god-sign",
+                 history: [
+                     (role: pictogram, form: "Ψ", meant: "GOD",
+                      note: "A figure with both arms raised toward the fixed sun."),
+                     (role: logogram, form: "Ψ", meant: "GOD",
+                      note: "The same figure, now the WORD *sali: you had to speak Vael to read it."),
+                     (role: rebus, form: "Ψ", wrote: "ph_s",
+                      note: "Borrowed for the sound *sali began with, so it could spell words nobody had drawn."),
+                 ]),
+                (id: "g_l", form: "∾", name: "the light-sign",
+                 history: [
+                     (role: pictogram, form: "☀", meant: "LIGHT_ILLUMINATION",
+                      note: "The sun on its horizon, rays up: the only light there is."),
+                     (role: rebus, form: "☀", wrote: "ph_l",
+                      note: "Borrowed for the first sound of *ladema, 'light'. The rays wore down to a wave."),
+                 ]),
+                (id: "g_r", form: "⋈"),
+                (id: "g_w", form: "◐", name: "the dark-sign",
+                 history: [
+                     (role: pictogram, form: "●", meant: "BLACK",
+                      note: "A filled circle: the night-side, as the ring sees it."),
+                     (role: rebus, form: "●", wrote: "ph_w",
+                      note: "Borrowed for the sound *wigdaka, 'black', began with; half the circle was later left open."),
+                 ]),
+                (id: "g_y", form: "⋔"),
+                (id: "g_a", form: "△"), (id: "g_e", form: "▽"), (id: "g_i", form: "◇"),
+                (id: "g_o", form: "○"), (id: "g_u", form: "◎"),
+            ],
+            mappings: [
+                phoneme(phoneme: "ph_p", glyph: "g_p"),
+                phoneme(phoneme: "ph_b", glyph: "g_b"),
+                phoneme(phoneme: "ph_t", glyph: "g_t"),
+                phoneme(phoneme: "ph_d", glyph: "g_d"),
+                phoneme(phoneme: "ph_k", glyph: "g_k"),
+                phoneme(phoneme: "ph_g", glyph: "g_g"),
+                phoneme(phoneme: "ph_m", glyph: "g_m"),
+                phoneme(phoneme: "ph_n", glyph: "g_n"),
+                phoneme(phoneme: "ph_s", glyph: "g_s"),
+                phoneme(phoneme: "ph_l", glyph: "g_l"),
+                phoneme(phoneme: "ph_r", glyph: "g_r"),
+                phoneme(phoneme: "ph_w", glyph: "g_w"),
+                phoneme(phoneme: "ph_j", glyph: "g_y"),
+                phoneme(phoneme: "ph_a", glyph: "g_a"),
+                phoneme(phoneme: "ph_e", glyph: "g_e"),
+                phoneme(phoneme: "ph_i", glyph: "g_i"),
+                phoneme(phoneme: "ph_o", glyph: "g_o"),
+                phoneme(phoneme: "ph_u", glyph: "g_u"),
+            ],
+        ),
+    ],
+
+    notes: [
+        "A showcase language. Evolve it with rules_dayward.sc, rules_nightward.sc and rules_ringward.sc.",
+    ],
+)

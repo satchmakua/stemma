@@ -612,6 +612,57 @@ mod tests {
     }
 
     #[test]
+    fn two_unglossed_words_for_one_concept_are_reported_as_synonyms() {
+        let mut lexicon = Lexicon::new();
+        lexicon.push(entry("w_0001", Some("WIND"), &[]));
+        lexicon.push(entry("w_0002", Some("WIND"), &[]));
+        let report = lexicon.validate();
+        assert!(
+            report.warnings().any(|i| i.code == "duplicate_concept"),
+            "nothing tells these two apart, so they are synonyms: {report}"
+        );
+    }
+
+    #[test]
+    fn an_elaborated_concept_is_a_set_of_distinctions_not_of_synonyms() {
+        // M15's shape: one concept, each word glossed with the sense it names.
+        let mut lexicon = Lexicon::new();
+        lexicon.push(entry(
+            "w_0001",
+            Some("WIND"),
+            &["the cold wind from the night-side"],
+        ));
+        lexicon.push(entry(
+            "w_0002",
+            Some("WIND"),
+            &["the hot wind off the day-side"],
+        ));
+        lexicon.push(entry(
+            "w_0003",
+            Some("WIND"),
+            &["the still place where they meet"],
+        ));
+        let report = lexicon.validate();
+        assert!(
+            !report.issues.iter().any(|i| i.code == "duplicate_concept"),
+            "three declared senses were reported as synonyms: {report}"
+        );
+    }
+
+    #[test]
+    fn a_repeated_sense_under_one_concept_is_still_synonymy() {
+        let mut lexicon = Lexicon::new();
+        lexicon.push(entry("w_0001", Some("WIND"), &["a wind"]));
+        lexicon.push(entry("w_0002", Some("WIND"), &["a wind"]));
+        lexicon.push(entry("w_0003", Some("WIND"), &["a gale"]));
+        let report = lexicon.validate();
+        assert!(
+            report.warnings().any(|i| i.code == "duplicate_concept"),
+            "two words glossed identically are not a distinction: {report}"
+        );
+    }
+
+    #[test]
     fn an_empty_lexicon_notes_rather_than_erroring() {
         let report = Lexicon::new().validate();
         assert!(report.is_ok());
