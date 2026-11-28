@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 499 563" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="14">
+  <rect x="8" y="8" width="483" height="547" rx="10" fill="#161b22" stroke="#30363d"/>
+  <circle cx="34" cy="28" r="6" fill="#ff5f56"/>
+  <circle cx="54" cy="28" r="6" fill="#ffbd2e"/>
+  <circle cx="74" cy="28" r="6" fill="#27c93f"/>
+  <text x="249" y="33" fill="#8b949e" font-size="13" text-anchor="middle">stemma trace: why does this word look the way it does?</text>
+  <line x1="8" y1="50" x2="491" y2="50" stroke="#30363d"/>
+  <text x="26" y="76" xml:space="preserve"><tspan fill="#f0f6fc" font-weight="bold">$</tspan><tspan fill="#c9d1d9"> stemma trace out/early_asterian.ron w_0001</tspan></text>
+  <text x="26" y="97" xml:space="preserve"><tspan fill="#f0f6fc" font-weight="bold">*takala</tspan><tspan fill="#c9d1d9">  "star"  </tspan><tspan fill="#8b949e">cog_asterian_attested_0001</tspan></text>
+  <text x="26" y="139" xml:space="preserve"><tspan fill="#c9d1d9">  proto      </tspan><tspan fill="#39c5cf">takala</tspan><tspan fill="#c9d1d9">        /takala/</tspan></text>
+  <text x="26" y="160" xml:space="preserve"><tspan fill="#c9d1d9">  │ stress   TA.ka.la</tspan></text>
+  <text x="26" y="181" xml:space="preserve"><tspan fill="#c9d1d9">  │</tspan></text>
+  <text x="26" y="202" xml:space="preserve"><tspan fill="#c9d1d9">  0  </tspan><tspan fill="#8b949e">r_0001</tspan><tspan fill="#c9d1d9">  </tspan><tspan fill="#f0f6fc" font-weight="bold">Intervocalic voicing</tspan></text>
+  <text x="26" y="223" xml:space="preserve"><tspan fill="#c9d1d9">  │    k &gt; g  [2,3)   environment  a _ a</tspan></text>
+  <text x="26" y="244" xml:space="preserve"><tspan fill="#c9d1d9">  │    </tspan><tspan fill="#d29922">/ɡ/ is new to this language</tspan><tspan fill="#c9d1d9">  (reference table)</tspan></text>
+  <text x="26" y="265" xml:space="preserve"><tspan fill="#c9d1d9">  │    → </tspan><tspan fill="#39c5cf">tagala</tspan><tspan fill="#c9d1d9">      /taɡala/</tspan></text>
+  <text x="26" y="286" xml:space="preserve"><tspan fill="#c9d1d9">  │</tspan></text>
+  <text x="26" y="307" xml:space="preserve"><tspan fill="#c9d1d9">  1  </tspan><tspan fill="#8b949e">r_0002  Nasal place assimilation — did not apply</tspan></text>
+  <text x="26" y="328" xml:space="preserve"><tspan fill="#c9d1d9">  │</tspan></text>
+  <text x="26" y="349" xml:space="preserve"><tspan fill="#c9d1d9">  2  </tspan><tspan fill="#8b949e">r_0003</tspan><tspan fill="#c9d1d9">  </tspan><tspan fill="#f0f6fc" font-weight="bold">Final unstressed vowel loss</tspan></text>
+  <text x="26" y="370" xml:space="preserve"><tspan fill="#c9d1d9">  │    a &gt; ∅  [5,6)   environment  l _ #</tspan></text>
+  <text x="26" y="391" xml:space="preserve"><tspan fill="#c9d1d9">  │    → </tspan><tspan fill="#39c5cf">tagal</tspan><tspan fill="#c9d1d9">       /taɡal/</tspan></text>
+  <text x="26" y="412" xml:space="preserve"><tspan fill="#c9d1d9">  │</tspan></text>
+  <text x="26" y="433" xml:space="preserve"><tspan fill="#c9d1d9">  3  </tspan><tspan fill="#8b949e">r_0004</tspan><tspan fill="#c9d1d9">  </tspan><tspan fill="#f0f6fc" font-weight="bold">Velar lenition</tspan></text>
+  <text x="26" y="454" xml:space="preserve"><tspan fill="#c9d1d9">  │    g &gt; ɣ  [2,3)   environment  a _ a</tspan></text>
+  <text x="26" y="475" xml:space="preserve"><tspan fill="#c9d1d9">  │    </tspan><tspan fill="#d29922">/ɣ/ is new to this language</tspan><tspan fill="#c9d1d9">  (reference table)</tspan></text>
+  <text x="26" y="496" xml:space="preserve"><tspan fill="#c9d1d9">  │    → </tspan><tspan fill="#39c5cf">taɣal</tspan><tspan fill="#c9d1d9">       /taɣal/</tspan></text>
+  <text x="26" y="517" xml:space="preserve"><tspan fill="#c9d1d9">  │</tspan></text>
+  <text x="26" y="538" xml:space="preserve"><tspan fill="#c9d1d9">  modern     </tspan><tspan fill="#3fb950">taɣal</tspan><tspan fill="#c9d1d9">         /taɣal/</tspan></text>
+</svg>
