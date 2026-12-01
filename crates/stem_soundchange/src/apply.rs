@@ -129,6 +129,11 @@ pub struct Evolution {
 /// time. Everything short of an Error proceeds and is reported (§17).
 ///
 /// **No RNG.** A pure function of its five arguments.
+///
+/// # Errors
+///
+/// Returns [`StemmaError::Invalid`], carrying the report, if the inventory fails its own
+/// validation and so cannot support the engine.
 pub fn apply_rules(
     rules: &[SoundChangeRule],
     first_index: u32,

@@ -30,6 +30,10 @@ use stem_genome::LanguageGenome;
 use crate::ProposalKind;
 
 /// Renders the briefing for `genome` and `kind`.
+///
+/// # Errors
+///
+/// Only a formatting failure, which writing into a `String` never produces.
 pub fn render_briefing(genome: &LanguageGenome, kind: ProposalKind) -> Result<String> {
     let mut out = String::new();
     writeln!(out, "# Briefing — {} ({})", genome.name, genome.id).map_err(fmt_err)?;

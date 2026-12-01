@@ -23,6 +23,10 @@ use stem_core::{Result, StemmaError};
 use crate::{Proposal, Verdict};
 
 /// Renders a proposal and the engine's verdict on it.
+///
+/// # Errors
+///
+/// Only a formatting failure, which writing into a `String` never produces.
 pub fn render_verdict(proposal: &Proposal, verdict: &Verdict) -> Result<String> {
     let mut out = String::new();
 

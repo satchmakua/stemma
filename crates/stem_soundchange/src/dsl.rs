@@ -83,6 +83,10 @@ use crate::rule::{
 /// `path` is used only to name the file in errors; it is never opened. Errors carry
 /// a **line number and the offending text**, because a parse failure a user cannot
 /// locate is a parse failure they cannot fix.
+///
+/// # Errors
+///
+/// Returns [`StemmaError::Parse`] naming the line and the offending text.
 pub fn parse_rule_set(source: &str, path: &str) -> Result<RuleSet> {
     Parser {
         path,

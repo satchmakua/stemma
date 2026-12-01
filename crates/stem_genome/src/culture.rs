@@ -33,6 +33,10 @@ use crate::pad;
 /// none, and what that means — which is more useful than silence, because "this
 /// language has every meaning on the built-in list" is itself a claim about its
 /// speakers, just an undeliberate one.
+///
+/// # Errors
+///
+/// Only a formatting failure, which writing into a `String` never produces.
 pub fn render_culture(genome: &LanguageGenome) -> Result<String> {
     let profile = genome.ecology();
     let meanings = stem_lexicon::meanings(&genome.concepts);

@@ -174,6 +174,11 @@ impl ValidationReport {
     ///
     /// Callers that genuinely cannot proceed use this; callers that want to show
     /// the user a profile keep the report.
+    ///
+    /// # Errors
+    ///
+    /// Returns [`crate::StemmaError::Invalid`], carrying this report and naming
+    /// `subject`, if the report holds an Error.
     pub fn into_result(self, subject: impl Into<String>) -> crate::Result<Self> {
         if self.is_ok() {
             Ok(self)

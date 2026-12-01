@@ -66,8 +66,11 @@ pub enum Magnitude {
     /// Not stated. Prints as `—`; never silently read as `Low`.
     #[default]
     Unspecified,
+    /// The low band.
     Low,
+    /// The middle band.
     Moderate,
+    /// The high band.
     High,
 }
 
@@ -92,6 +95,7 @@ impl Magnitude {
 #[serde(rename_all = "snake_case")]
 #[non_exhaustive]
 pub enum Persistence {
+    /// Not stated. Prints as `—`.
     #[default]
     Unspecified,
     /// Gone as it is made — speech, a light pulse.
@@ -103,6 +107,7 @@ pub enum Persistence {
 }
 
 impl Persistence {
+    /// The value as a profile prints it: `—` when unspecified.
     pub fn label(self) -> &'static str {
         match self {
             Self::Unspecified => "—",
@@ -121,6 +126,7 @@ impl Persistence {
 #[serde(rename_all = "snake_case")]
 #[non_exhaustive]
 pub enum Simultaneity {
+    /// Not stated. Prints as `—`.
     #[default]
     Unspecified,
     /// One thing at a time.
@@ -130,6 +136,7 @@ pub enum Simultaneity {
 }
 
 impl Simultaneity {
+    /// The value as a profile prints it: `—` when unspecified.
     pub fn label(self) -> &'static str {
         match self {
             Self::Unspecified => "—",
@@ -144,6 +151,7 @@ impl Simultaneity {
 #[serde(rename_all = "snake_case")]
 #[non_exhaustive]
 pub enum Directionality {
+    /// Not stated. Prints as `—`.
     #[default]
     Unspecified,
     /// Radiates to everyone in range.
@@ -155,6 +163,7 @@ pub enum Directionality {
 }
 
 impl Directionality {
+    /// The value as a profile prints it: `—` when unspecified.
     pub fn label(self) -> &'static str {
         match self {
             Self::Unspecified => "—",
@@ -170,6 +179,7 @@ impl Directionality {
 #[serde(rename_all = "snake_case")]
 #[non_exhaustive]
 pub enum Privacy {
+    /// Not stated. Prints as `—`.
     #[default]
     Unspecified,
     /// Everyone in range receives it whether addressed or not.
@@ -179,6 +189,7 @@ pub enum Privacy {
 }
 
 impl Privacy {
+    /// The value as a profile prints it: `—` when unspecified.
     pub fn label(self) -> &'static str {
         match self {
             Self::Unspecified => "—",
@@ -199,6 +210,7 @@ impl Privacy {
 #[serde(rename_all = "snake_case")]
 #[non_exhaustive]
 pub enum ChannelKind {
+    /// Not stated. Prints as `—`.
     #[default]
     Unspecified,
     /// A vocal tract moving air — everything Stemma models today.
@@ -224,6 +236,7 @@ pub enum ChannelKind {
 }
 
 impl ChannelKind {
+    /// The value as a profile prints it: `—` when unspecified.
     pub fn label(self) -> &'static str {
         match self {
             Self::Unspecified => "unspecified",
@@ -348,6 +361,7 @@ pub struct ManipulatorProfile {
 #[serde(rename_all = "snake_case")]
 #[non_exhaustive]
 pub enum SocialStructure {
+    /// Not stated. Prints as `—`.
     #[default]
     Unspecified,
     /// Individuals who speak one at a time — the human case.
@@ -359,6 +373,7 @@ pub enum SocialStructure {
 }
 
 impl SocialStructure {
+    /// The value as a profile prints it: `—` when unspecified.
     pub fn label(self) -> &'static str {
         match self {
             Self::Unspecified => "—",
@@ -461,17 +476,26 @@ impl EmbodimentProfile {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 #[non_exhaustive]
 pub enum Subsystem {
+    /// The phoneme inventory and its features.
     Phonology,
+    /// Syllable templates and root shapes.
     Phonotactics,
+    /// Stress and syllabification.
     Prosody,
+    /// Sound-change rules and their application.
     SoundChange,
+    /// Affixes, paradigms and allomorphy.
     Morphology,
+    /// Meanings and their drift.
     Semantics,
+    /// Word order, alignment and sentences.
     Syntax,
+    /// Writing systems.
     Script,
 }
 
 impl Subsystem {
+    /// The subsystem's name, as the applicability table prints it.
     pub fn label(self) -> &'static str {
         match self {
             Self::Phonology => "Phonology",
@@ -501,6 +525,7 @@ pub enum Applies {
 }
 
 impl Applies {
+    /// The verdict, as the applicability table prints it.
     pub fn label(self) -> &'static str {
         match self {
             Self::Yes => "applies",
@@ -514,7 +539,9 @@ impl Applies {
 /// One row of the applicability table.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Applicability {
+    /// The part of Stemma.
     pub subsystem: Subsystem,
+    /// Whether it applies to this speaker.
     pub verdict: Applies,
     /// Why — in the tool's own words, so a reader is never left to guess.
     pub because: String,

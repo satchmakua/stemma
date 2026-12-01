@@ -46,11 +46,20 @@ const HEADER: &[&str] = &[
 /// Split from [`write_lexicon_csv_rows`] because at M5 several languages are
 /// concatenated into one table, which must emit **one** header. Free to do now,
 /// expensive once a golden has been baselined against the fused version.
+///
+/// # Errors
+///
+/// Only a formatting failure, which writing into a `String` never produces.
 pub fn write_lexicon_csv_header(out: &mut String) -> Result<()> {
     write_row(out, HEADER.iter().copied())
 }
 
 /// Writes one language's rows, with no header.
+///
+/// # Errors
+///
+/// Returns [`StemmaError::Invalid`] (`lexicon.no_gloss`) for an entry with no gloss, and
+/// [`StemmaError::NotFound`] for a segment the inventory does not hold.
 pub fn write_lexicon_csv_rows(out: &mut String, genome: &LanguageGenome) -> Result<()> {
     let inventory = &genome.phonemes;
 
@@ -104,6 +113,11 @@ pub fn write_lexicon_csv_rows(out: &mut String, genome: &LanguageGenome) -> Resu
 }
 
 /// Writes a complete single-language CSV: header then rows.
+///
+/// # Errors
+///
+/// As [`write_lexicon_csv_rows`]: an entry with no gloss, or a segment the inventory does
+/// not hold.
 pub fn write_lexicon_csv(out: &mut String, genome: &LanguageGenome) -> Result<()> {
     write_lexicon_csv_header(out)?;
     write_lexicon_csv_rows(out, genome)

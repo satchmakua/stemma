@@ -111,7 +111,7 @@ impl Proposition {
     /// shell-safe unquoted, which matters for a thing whose whole purpose is to be
     /// typed at a prompt.
     ///
-    /// # Failure
+    /// # Errors
     ///
     /// Every parse error names the offending text and what was expected. This is read
     /// from a command line by a person, so "invalid proposition" would be useless.
@@ -266,6 +266,10 @@ pub struct Sentence {
 
 impl Sentence {
     /// The sentence as a written string, one word per slot.
+    ///
+    /// # Errors
+    ///
+    /// Returns [`StemmaError::NotFound`] if a word holds a segment the inventory lacks.
     pub fn written(&self, inventory: &stem_phonology::PhonemeInventory) -> Result<String> {
         let mut words = Vec::with_capacity(self.slots.len());
         for slot in &self.slots {
@@ -295,7 +299,7 @@ impl Sentence {
 /// Each step appends to `constructions`, so the record is produced *by* the
 /// generation rather than reconstructed from its output.
 ///
-/// # Failure
+/// # Errors
 ///
 /// A concept the lexicon has no word for is a [`StemmaError::NotFound`] naming it —
 /// there is no sentence to be had, and inventing a word would be the fabrication this

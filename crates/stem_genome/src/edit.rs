@@ -60,6 +60,8 @@ pub enum Edit {
     /// therefore has no visible effect until the drift is removed — which is the
     /// truth, and `gloss_shadowed_by_sense` says so rather than letting the user
     /// wonder.
+    ///
+    /// [`WordEntry::display_gloss`]: stem_lexicon::WordEntry::display_gloss
     SetGloss {
         /// The word to relabel.
         word: stem_core::WordId,
@@ -139,7 +141,7 @@ pub struct EditOutcome {
 /// half-applied change behind. **Saving is the caller's separate act** — nothing here
 /// touches the disk.
 ///
-/// # Failure
+/// # Errors
 ///
 /// Two kinds, and they read differently on purpose:
 ///
@@ -315,7 +317,7 @@ pub fn new_errors(before: &ValidationReport, after: &ValidationReport) -> Vec<Is
 /// 0, 1 and 2 down one, which is what a person dragging a row expects. A swap would
 /// silently reorder two rules when the user asked about one.
 ///
-/// # Failure
+/// # Errors
 ///
 /// An out-of-range index is a [`StemmaError::Invalid`] naming the bound. The set is
 /// returned unmodified — the same validate-then-commit ordering [`apply`] uses.

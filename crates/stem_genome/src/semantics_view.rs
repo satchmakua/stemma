@@ -43,6 +43,13 @@ use crate::LanguageGenome;
 /// the meaning history then acts on. Both halves render `String::new()` for a word
 /// that has neither, so every pre-M9 and pre-M14 `stemma trace` output is unmoved to
 /// the byte — the composition-not-modification rule this module was created under.
+///
+/// # Errors
+///
+/// Returns [`StemmaError::NotFound`] if a segment of the word or of its history is not in
+/// the inventory.
+///
+/// [`StemmaError::NotFound`]: stem_core::StemmaError::NotFound
 pub fn render_word_history(genome: &LanguageGenome, entry: &WordEntry) -> Result<String> {
     let mut out =
         stem_soundchange::render_derivation(entry, &genome.applied_rules, &genome.phonemes)?;

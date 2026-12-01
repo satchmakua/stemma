@@ -29,6 +29,11 @@ use crate::pad;
 /// than the command's.
 ///
 /// [`Proposition`]: stem_syntax::Proposition
+///
+/// # Errors
+///
+/// Returns [`StemmaError::NotFound`] if the proposition names a concept the lexicon has no
+/// word for. Everything else the generator cannot do is a gap recorded on the sentence.
 pub fn say(genome: &LanguageGenome, proposition: &stem_syntax::Proposition) -> Result<Sentence> {
     stem_syntax::generate(
         proposition,
@@ -39,6 +44,10 @@ pub fn say(genome: &LanguageGenome, proposition: &stem_syntax::Proposition) -> R
 }
 
 /// Renders a sentence: the string, its word-by-word gloss, and the record.
+///
+/// # Errors
+///
+/// Returns [`StemmaError::NotFound`] if a word holds a segment the inventory lacks.
 pub fn render_sentence(genome: &LanguageGenome, sentence: &Sentence) -> Result<String> {
     let inventory = &genome.phonemes;
     let mut out = String::new();

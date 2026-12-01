@@ -258,7 +258,7 @@ impl DerivationPattern {
 /// (`docs/adr/0007`). Their relationship is recorded by [`BaseRef`], which is what
 /// that record is *for*.
 ///
-/// # Failure
+/// # Errors
 ///
 /// A named affix that is absent or is a `Stem`, or a compound naming a concept the
 /// lexicon does not realise, is a [`StemmaError::NotFound`] — a spec bug surfaced,
@@ -453,7 +453,7 @@ fn build(
 /// Four checks, all reporting rather than policing (§17):
 ///
 /// - `unknown_affix` — a pattern names an affix the morphology has not declared, or
-///   one declared as a `Stem`. A **Warning** here even though [`derive`] errors on
+///   one declared as a `Stem`. A **Warning** here even though [`derive()`] errors on
 ///   it, because validation is a report on a file at rest and the file is still
 ///   perfectly loadable; you find out at the moment you ask for the derivation.
 /// - `unfilled_gloss_slot` — the template names `{2}` but the formation has one base.

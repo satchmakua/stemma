@@ -35,9 +35,13 @@ use crate::LanguageGenome;
 /// root — the M4/M5 convention, `docs/adr/0008`).
 #[derive(Debug, Clone, Copy)]
 pub struct BranchSpec<'a> {
+    /// The daughter's id.
     pub id: &'a str,
+    /// Its display name.
     pub name: &'a str,
+    /// The rule set that separates it from the proto.
     pub rules: &'a RuleSet,
+    /// Elapsed years, absolute from the lineage root.
     pub years: i32,
     /// Semantic drift this branch also underwent (M9), or `None` for a branch
     /// whose meanings did not move.
@@ -58,6 +62,13 @@ pub struct BranchSpec<'a> {
 /// the shape `family()`/`cognates()` already take in the CLI. Returns the graph
 /// and each daughter's advisory report **parallel to `branches`**, so the caller
 /// decides what to surface. The M11 UI grows families through this same helper.
+///
+/// # Errors
+///
+/// Returns the first branch's [`StemmaError::Invalid`] whose rules or drift cannot be
+/// applied, from [`LanguageGenome::evolve`] or [`LanguageGenome::with_drift`].
+///
+/// [`StemmaError::Invalid`]: stem_core::StemmaError::Invalid
 pub fn grow_family(
     proto: &LanguageGenome,
     branches: &[BranchSpec<'_>],
@@ -104,7 +115,9 @@ pub struct LineageGraph {
 /// `kind` field — see the module docs and `docs/adr/0008`.
 #[derive(Debug, Clone, Copy)]
 pub struct LineageEdge<'a> {
+    /// The older language.
     pub parent: &'a LanguageGenome,
+    /// The language descended from it.
     pub child: &'a LanguageGenome,
 }
 
@@ -138,8 +151,11 @@ pub struct CognateCoverage {
 /// `name` is carried for M6/M11; the terminal renderer prints `id`.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct CognateColumn {
+    /// The language's id, which the terminal renderer prints.
     pub id: LanguageId,
+    /// Its display name.
     pub name: String,
+    /// Whether it is a lineage root, whose reflexes are marked `*`.
     pub is_root: bool,
 }
 
@@ -431,6 +447,13 @@ impl LineageGraph {
     /// reports (a valid family never trips it). Linear `by_cognate_set` scans;
     /// columns in node order, rows in meaning order; no map, no sort — a pure
     /// function of node order and the meanings.
+    ///
+    /// # Errors
+    ///
+    /// Returns [`StemmaError::NotFound`] if a reflex holds a segment its language's inventory
+    /// lacks.
+    ///
+    /// [`StemmaError::NotFound`]: stem_core::StemmaError::NotFound
     pub fn cognate_table(&self, meanings: &[String]) -> stem_core::Result<CognateTable> {
         let columns: Vec<CognateColumn> = self
             .nodes

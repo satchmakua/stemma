@@ -45,7 +45,9 @@ pub struct DemoDoc<'a> {
 /// use, so the demo cannot disagree with them about what a meaning names.
 #[derive(Debug, Clone, Copy)]
 pub struct TracePick<'a> {
+    /// The daughter language's id.
     pub language: &'a str,
+    /// The meaning to resolve there.
     pub meaning: &'a str,
 }
 
@@ -60,6 +62,14 @@ time, no unseeded randomness.*";
 /// for the daughter histories, calls [`write_cognate_table_markdown`] for the
 /// table, and [`render_derivation`] for each trace. The graph's first node is the
 /// proto; the rest are daughters in node order, parallel to `doc.branch_blurbs`.
+///
+/// # Errors
+///
+/// Returns [`StemmaError::NotFound`] if the family is empty, a proto word has no gloss, or
+/// a segment is missing from its language's inventory, and passes on whatever rendering a
+/// table or a derivation reports.
+///
+/// [`render_derivation`]: stem_soundchange::render_derivation
 pub fn write_family_demo(
     out: &mut String,
     graph: &LineageGraph,
@@ -257,6 +267,11 @@ fn spell_out(n: usize) -> String {
 /// Returns the merged advisory report (warnings/notes only for the reference
 /// family — the `target_matches_nothing` notes for the velar-chain rules whose
 /// class is empty until an earlier rule mints into it).
+///
+/// # Errors
+///
+/// Returns [`StemmaError::Invalid`] if a branch's rules or drift cannot be applied, and
+/// [`StemmaError::NotFound`] if a reflex holds a segment its inventory lacks.
 pub fn write_asterian_demo(
     out: &mut String,
     proto: &LanguageGenome,

@@ -63,7 +63,7 @@ impl std::fmt::Display for WordSource {
 /// version: nothing on disk refers to a `WordEntry` field by position and nothing
 /// orders by field, so appending one cannot change what an M2 file means.
 ///
-/// `deny_unknown_fields` for the reason [`stem_genome::LanguageGenome`] gives: a
+/// `deny_unknown_fields` for the reason `stem_genome::LanguageGenome` gives: a
 /// misspelled `cognate_st:` must be a load error, not a silently defaulted empty
 /// string that quietly severs a word from its family. It does not conflict with
 /// the `#[serde(default)]` rule — `default` is what makes an *old* file load in
@@ -274,11 +274,21 @@ impl WordEntry {
     ///
     /// `Result` via `PhonemeInventory::require` — silently rendering a missing
     /// segment as nothing would corrupt the word.
+    ///
+    /// # Errors
+    ///
+    /// Returns [`StemmaError::NotFound`](stem_core::StemmaError::NotFound) if a segment is not
+    /// in `inventory`.
     pub fn written(&self, inventory: &PhonemeInventory) -> Result<String> {
         self.phonemic_form.written(inventory)
     }
 
     /// The IPA form.
+    ///
+    /// # Errors
+    ///
+    /// Returns [`StemmaError::NotFound`](stem_core::StemmaError::NotFound) if a segment is not
+    /// in `inventory`.
     pub fn ipa(&self, inventory: &PhonemeInventory) -> Result<String> {
         self.phonemic_form.ipa(inventory)
     }

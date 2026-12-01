@@ -35,6 +35,8 @@
 //! *forms*), no typed morphosyntactic features (labels are free strings), no
 //! typological profile, no syntax. Those are named in `docs/adr/0010` so the fence
 //! is explicit.
+//!
+//! [`Derivation`]: crate::trace::Derivation
 
 use serde::{Deserialize, Serialize};
 use stem_core::{LanguageId, MorphemeId, PhonemeId, Result, StemmaError, WordId};
@@ -315,7 +317,7 @@ pub(crate) fn lay_out<'a>(parts: impl IntoIterator<Item = &'a Root>) -> (Root, V
 /// ordinals `1..=N` never collide with an existing word. Appending onto a concept
 /// lexicon is a later refinement.
 ///
-/// # Failure
+/// # Errors
 ///
 /// Resolves each [`MorphemeId`] against `morphemes`; a missing id, a `stems` entry
 /// that is not a `Stem`, or an affix slot pointing at a `Stem` is a
@@ -441,6 +443,10 @@ pub const HIGH_ALLOMORPH_COUNT: usize = 3;
 /// once the conditioning sound change has run.
 ///
 /// [`Derivation::surface_of_input_span`]: crate::trace::Derivation::surface_of_input_span
+///
+/// # Panics
+///
+/// Never in practice: the one `expect` reads back the set it has just pushed.
 pub fn morphological_irregularity(lexicon: &Lexicon) -> Vec<AllomorphSet> {
     let mut sets: Vec<AllomorphSet> = Vec::new();
 

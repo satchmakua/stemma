@@ -52,7 +52,11 @@ pub struct MatchView {
 /// Renders one rule application as §11.2's object.
 ///
 /// `input` is the form as it stood **before** this application — an intermediate
-/// from [`Derivation::replay`], not the stored form.
+/// from [`Derivation::replay`](stem_lexicon::trace::Derivation::replay), not the stored form.
+///
+/// # Errors
+///
+/// Returns [`StemmaError::NotFound`] if a segment is not in the inventory.
 pub fn view(
     application: &RuleApplication,
     input: &Root,
@@ -132,6 +136,11 @@ pub fn view(
 /// nothing is denormalised, so a renamed rule cannot leave a stale label behind —
 /// and because "did not apply" is computed as `applied_rules` minus the rules
 /// named in `steps`, which needs the list.
+///
+/// # Errors
+///
+/// Returns [`StemmaError::NotFound`] if a segment of the word or of its history is not in
+/// the inventory.
 pub fn render_derivation(
     entry: &WordEntry,
     applied_rules: &[SoundChangeRule],

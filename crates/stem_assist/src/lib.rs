@@ -10,7 +10,7 @@
 //! The strongest possible enforcement of "the model is not the source of truth" is
 //! that **the model is not in the process**. So there is no HTTP client here, no API
 //! key, no `async`, and nothing that can fail at a network boundary. Stemma writes a
-//! [`Briefing`] — everything a model needs to know about a language, rendered
+//! briefing ([`render_briefing`]) — everything a model needs to know about a language, rendered
 //! deterministically from the genome — and reads back a [`Proposal`]: a file, in the
 //! same formats a human writes, which the engine then applies **by the ordinary code
 //! path** or refuses.
@@ -202,7 +202,7 @@ pub struct Verdict {
 /// verdict cannot differ from what [`accept`] would do. M16's validate-a-clone rule,
 /// and the reason the gate is not theatre.
 ///
-/// # Failure
+/// # Errors
 ///
 /// None. A proposal the engine refuses comes back as a [`Verdict`] with
 /// `accepted: false` and the refusal in `report` — refusal is an outcome to be
@@ -224,7 +224,7 @@ pub fn review(proposal: &Proposal, genome: &LanguageGenome) -> Result<Verdict> {
 /// there is exactly one apply path and a review cannot promise something this does not
 /// deliver.
 ///
-/// # Failure
+/// # Errors
 ///
 /// A refused proposal is an `Err`, because the caller asked for a language and there
 /// is not one. Use [`review`] to ask the question without wanting the answer.

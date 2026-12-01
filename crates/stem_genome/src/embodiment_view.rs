@@ -25,6 +25,10 @@ use crate::LanguageGenome;
 use crate::pad;
 
 /// What this language's speakers are, and which machinery applies to them.
+///
+/// # Errors
+///
+/// Only a formatting failure, which writing into a `String` never produces.
 pub fn render_embodiment(genome: &LanguageGenome) -> Result<String> {
     let profile = &genome.embodiment;
     let mut out = String::new();

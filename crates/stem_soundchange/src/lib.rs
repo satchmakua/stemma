@@ -7,11 +7,11 @@
 //!   (§20.4; the parser is M10's, designed against these semantics).
 //! - [`apply`] — **the application contract**, normative in its module doc, and
 //!   [`apply::apply_rules`], the entry point.
-//! - [`resolve`] — how an output bundle becomes a symbol, including minting a
+//! - `resolve` — how an output bundle becomes a symbol, including minting a
 //!   phoneme the language did not have (private; its behaviour is visible through
 //!   [`stem_lexicon::SymbolResolution`]).
 //! - [`check`] — the rule checks that need the language.
-//! - [`view`] — §11.2's JSON shape and `stemma trace`'s text.
+//! - [`view`](mod@view) — §11.2's JSON shape and `stemma trace`'s text.
 //!
 //! # The two constraints this crate was built around
 //!
