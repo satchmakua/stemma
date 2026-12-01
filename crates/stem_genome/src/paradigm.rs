@@ -39,6 +39,11 @@ use crate::LanguageGenome;
 /// Errors if a stem the paradigm names is absent from the morphology, or if a
 /// `(stem, cell)` has no materialised word — i.e. the paradigm has not been
 /// inflected into this language yet (run `stemma inflect` first).
+///
+/// # Errors
+///
+/// Returns [`StemmaError::NotFound`] if the paradigm names a stem morpheme the language
+/// lacks, a cell has not been inflected yet, or a segment is not in the inventory.
 pub fn render_paradigm(genome: &LanguageGenome, paradigm: &Paradigm) -> Result<String> {
     let inventory = &genome.phonemes;
     let mut out = String::new();

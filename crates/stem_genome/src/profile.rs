@@ -34,9 +34,13 @@ use crate::LanguageGenome;
 /// low score). The renderer shows the raw basis beside the band.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum HistoricalDepth {
+    /// No recorded sound changes: a root, not a low score.
     None,
+    /// Some recorded change, short of `Moderate`.
     Shallow,
+    /// At least two recorded rules and 150 years, short of `Deep`.
     Moderate,
+    /// At least four recorded rules and 400 years.
     Deep,
 }
 
@@ -137,6 +141,8 @@ pub enum VocabularyShaping {
 /// The threshold between [`Self::Historical`] and [`Self::Deep`] is the shared
 /// [`DEEP_ORTHOGRAPHY`], so this band reads `Deep` exactly when the `deep_orthography`
 /// validation Note fires (`docs/adr/0009`).
+///
+/// [`DEEP_ORTHOGRAPHY`]: stem_script::DEEP_ORTHOGRAPHY
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum ScriptHistory {
     /// This language has no script. A fact, not a low score — most languages that have
@@ -157,6 +163,8 @@ pub enum ScriptHistory {
     /// Some mismatch exists: the spelling has begun to be historical.
     Historical,
     /// [`DEEP_ORTHOGRAPHY`] mismatches or more — the band the Note is paired to.
+    ///
+    /// [`DEEP_ORTHOGRAPHY`]: stem_script::DEEP_ORTHOGRAPHY
     Deep,
 }
 

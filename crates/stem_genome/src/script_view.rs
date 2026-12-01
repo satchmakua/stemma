@@ -21,6 +21,10 @@ use crate::LanguageGenome;
 use crate::pad;
 
 /// Writes one word in one of `genome`'s scripts, with the record of what was lost.
+///
+/// # Errors
+///
+/// Returns [`StemmaError::NotFound`] if the word holds a segment the inventory lacks.
 pub fn render_written(
     genome: &LanguageGenome,
     entry: &stem_lexicon::WordEntry,
@@ -122,6 +126,10 @@ pub fn render_written(
 ///
 /// Never empty: a language with no script is told so, for the reason `render_grammar`
 /// tells a language with no syntax profile.
+///
+/// # Errors
+///
+/// Only a formatting failure, which writing into a `String` never produces.
 pub fn render_scripts(genome: &LanguageGenome) -> Result<String> {
     let mut out = String::new();
     writeln!(out, "Writing — {}", genome.name).map_err(fmt_err)?;
@@ -271,6 +279,10 @@ pub fn render_scripts(genome: &LanguageGenome) -> Result<String> {
 /// biography this prints what the *engine* found: whether the sounds this sign is
 /// recorded as having written are still spoken. That half is measured from the lexicon,
 /// never authored — the M19 discipline.
+///
+/// # Errors
+///
+/// Only a formatting failure, which writing into a `String` never produces.
 pub fn render_glyph_trace(
     genome: &LanguageGenome,
     script: &WritingSystem,

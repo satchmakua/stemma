@@ -75,7 +75,7 @@ fn generation_blocking(report: ValidationReport) -> ValidationReport {
 /// # `pattern` is provenance, never semantics
 ///
 /// Normative, and new at M2 because M2 is what makes this type *deserializable* —
-/// a [`stem_lexicon::WordEntry`] stores a [`Root`], so a hand-edited file can now
+/// a `stem_lexicon::WordEntry` stores a [`Root`], so a hand-edited file can now
 /// state a pattern.
 ///
 /// `pattern` records **the template this syllable was drawn to at generation
@@ -131,7 +131,7 @@ pub struct Syllable {
 /// without a breaking change. They order by syllable structure, not by rendered
 /// form — rendering needs an inventory, which a derive cannot have.
 ///
-/// Serialisable from M2, because a [`stem_lexicon::WordEntry`] stores one.
+/// Serialisable from M2, because a `stem_lexicon::WordEntry` stores one.
 /// Deliberately *not* `#[serde(transparent)]` over `syllables`: three saved
 /// characters are not worth blocking a future field on this type, and the extra
 /// nesting is one line in a file nobody hand-writes a hundred of.
@@ -191,7 +191,7 @@ impl Root {
     /// are" is better than a guessed division. Prosody is assigned per whole word
     /// inside `apply_rules`, exactly as it is for a composed form.
     ///
-    /// # Failure
+    /// # Errors
     ///
     /// An unreadable character is a [`StemmaError::NotFound`] naming the offending
     /// text and where it started, because the caller is a person typing into a box
@@ -272,11 +272,19 @@ impl Root {
     /// generator's inventory, but nothing stops a caller passing a different one.
     /// Uses [`PhonemeInventory::require`], never `is_ok_and` or `unwrap_or_default`
     /// — silently rendering a missing segment as nothing would corrupt the form.
+    ///
+    /// # Errors
+    ///
+    /// Returns [`StemmaError::NotFound`] if a segment is not in `inventory`.
     pub fn written(&self, inventory: &PhonemeInventory) -> Result<String> {
         self.render(inventory, |p| p.written())
     }
 
     /// The IPA form.
+    ///
+    /// # Errors
+    ///
+    /// Returns [`StemmaError::NotFound`] if a segment is not in `inventory`.
     pub fn ipa(&self, inventory: &PhonemeInventory) -> Result<String> {
         self.render(inventory, |p| p.ipa.as_str())
     }
@@ -355,6 +363,10 @@ impl Root {
 
     /// The slot classes of each syllable, for checking against
     /// [`Phonotactics::admits_syllable`].
+    ///
+    /// # Errors
+    ///
+    /// Returns [`StemmaError::NotFound`] if a segment is not in `inventory`.
     pub fn syllable_kinds(&self, inventory: &PhonemeInventory) -> Result<Vec<Vec<SegmentKind>>> {
         self.syllables
             .iter()
@@ -418,6 +430,17 @@ impl<'a> RootGenerator<'a> {
     /// Fails with [`StemmaError::Invalid`] carrying the full report, so a bad
     /// configuration is *explained* rather than merely refused — the same
     /// convention as every other load path in the workspace.
+    ///
+    /// # Errors
+    ///
+    /// Returns [`StemmaError::Invalid`], carrying the report, if the inventory or phonotactics
+    /// cannot generate: an Error in their validation, no templates or root lengths declared, or
+    /// weights that do not form a distribution.
+    ///
+    /// # Panics
+    ///
+    /// Never in practice: the one `expect` parses templates the validation above has already
+    /// accepted.
     pub fn new(inventory: &'a PhonemeInventory, phonotactics: &'a Phonotactics) -> Result<Self> {
         let mut report = ValidationReport::new();
         report.absorb("phonotactics", phonotactics.validate());

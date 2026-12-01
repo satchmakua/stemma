@@ -34,6 +34,8 @@
 //! of authored rules (§20.1, and the "formal engine is the source of truth"
 //! constraint). There is no probabilistic drift, no simulation, and no LLM.
 //! [`apply_drift`] is pure, total and RNG-free.
+//!
+//! [`Derivation`]: crate::trace::Derivation
 
 use serde::{Deserialize, Serialize};
 use stem_core::{
@@ -566,6 +568,11 @@ pub struct DriftOutcome {
 /// `glosses`, `part_of_speech`, `source`, `trace`, `morphemes`. `WordSource` is
 /// never consulted — an M8 `Derived` paradigm cell drifts identically to a root
 /// (`docs/adr/0010`).
+///
+/// # Errors
+///
+/// None as written: an event this lexicon cannot apply is a warning in the outcome's
+/// report, never an error.
 pub fn apply_drift(
     set: &DriftSet,
     offset: u32,

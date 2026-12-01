@@ -15,7 +15,7 @@
 //! `docs/adr/0004`'s argument transfers, with one addition specific to this
 //! project. A concept list read from a sidecar data file would make a generated
 //! lexicon depend on a file the seed contract does not cover —
-//! [`stem_genome::LanguageGenome::seed`] promises a result is reproducible *from
+//! `stem_genome::LanguageGenome::seed` promises a result is reproducible *from
 //! the file alone*, and `new-lexicon --seed 42` producing different languages on
 //! two machines with different concept files breaks that outright. It is the same
 //! hazard that made `Phonotactics::default()` empty rather than `(C)V(C)`.
@@ -210,7 +210,7 @@ pub struct Concept {
 /// cannot be deserialised from a file. This is its owned twin, stored **inside the
 /// genome** — which is the point. `concept.rs`'s own docs explain why the built-in
 /// list is compiled in: a lexicon generated from a *sidecar* file would depend on
-/// something [`stem_genome::LanguageGenome::seed`]'s contract does not cover, and
+/// something `stem_genome::LanguageGenome::seed`'s contract does not cover, and
 /// `new-lexicon --seed 42` would produce different languages on two machines. A
 /// concept carried in the genome has no such problem — the language is still
 /// reproducible from its own file alone, which is why this is a genome field and
@@ -393,7 +393,7 @@ use PartOfSpeech::{
 /// Languages* — the same 22-chapter division the Intercontinental Dictionary Series
 /// uses — because a wordlist that grows by association rather than by field
 /// acquires holes exactly where nobody happened to think of them. **Every entry in
-/// this stratum is [`stemma`]-built and therefore unanchored**, pinned by
+/// this stratum is `stemma()`-built and therefore unanchored**, pinned by
 /// `no_concept_added_after_the_first_hundred_and_three_claims_an_anchor`. That is
 /// not a shortcut: mapping ~570 meanings onto Concepticon ids is real work with a
 /// real data file, and a plausible-looking integer under a column bearing an

@@ -233,11 +233,9 @@ pub fn salience<'a>(profile: &'a EnvironmentProfile, key: &ConceptKey) -> Salien
 
 /// The salience of every meaning available to a language, in list order.
 ///
-/// One pass, so [`crate::build_shaped_lexicon`] and [`render_environment`]-style
+/// One pass, so [`crate::build_shaped_lexicon`] and `stem_genome::render_environment`-style
 /// callers read the same answer rather than each re-deriving it — the shared-source
 /// discipline `docs/adr/0009` requires of any two values that must agree.
-///
-/// [`render_environment`]: stem_genome::render_environment
 pub fn shaping<'a>(profile: &'a EnvironmentProfile, meanings: &[Meaning<'_>]) -> Vec<Salience<'a>> {
     meanings
         .iter()

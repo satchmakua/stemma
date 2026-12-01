@@ -78,11 +78,19 @@ sha2 = "=0.11.0"
 [workspace.lints.rust]
 unsafe_code = "forbid"
 missing_debug_implementations = "warn"
+missing_docs = "warn"
 
 [workspace.lints.clippy]
 # The engine is full of linguistics domain logic; keep it honest but not noisy.
 todo = "warn"
 dbg_macro = "warn"
+# Every public item documented, with the sections callers need.
+missing_errors_doc = "warn"
+missing_panics_doc = "warn"
+undocumented_unsafe_blocks = "warn"
+
+[workspace.lints.rustdoc]
+broken_intra_doc_links = "deny"
 
 [profile.release]
 lto = "thin"

@@ -31,6 +31,10 @@ use crate::pad;
 ///
 /// Never empty: a language with no profile gets the statement that it has none and
 /// what to do about it, for the reason `render_culture` does the same.
+///
+/// # Errors
+///
+/// Only a formatting failure, which writing into a `String` never produces.
 pub fn render_grammar(genome: &LanguageGenome) -> Result<String> {
     let profile = &genome.syntax;
     let mut out = String::new();

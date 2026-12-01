@@ -762,6 +762,11 @@ impl LanguageGenome {
     /// strata and `stemma trace` on the output is self-contained. The returned
     /// report carries the rule checks and the run report, bare-coded and already
     /// absorbed under `rules` / `soundchange`.
+    ///
+    /// # Errors
+    ///
+    /// Returns [`StemmaError::Invalid`], carrying the report, if the rule set cannot be applied
+    /// to this language: its checks find an Error, or the inventory cannot support the engine.
     pub fn evolve(
         &self,
         id: impl Into<LanguageId>,
@@ -845,6 +850,11 @@ impl LanguageGenome {
     /// `apply_drift` never touches `cognate_set`, so the §8.6 obligation is
     /// discharged by construction — the drifted reflex keeps its row in the
     /// comparative table, which is exactly the M9 acceptance.
+    ///
+    /// # Errors
+    ///
+    /// Returns [`StemmaError::Invalid`], carrying the report, if the drift set cannot be
+    /// applied to this language.
     pub fn with_drift(&self, set: &DriftSet) -> Result<(LanguageGenome, ValidationReport)> {
         let mut report = ValidationReport::new();
         report.absorb("drift", set.validate());
@@ -893,6 +903,10 @@ impl LanguageGenome {
     /// obligation by construction. This is what the CLI's `drift` verb uses, because
     /// a `--out` file sharing its input's [`LanguageId`] would be the
     /// `duplicate_language_id` Error (`docs/adr/0003`).
+    ///
+    /// # Errors
+    ///
+    /// As [`Self::with_drift`]: the drift set cannot be applied to the fork.
     pub fn drift(
         &self,
         id: impl Into<LanguageId>,

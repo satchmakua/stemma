@@ -43,6 +43,12 @@ jobs:
       - name: Test
         run: cargo test --workspace
 
+      # The API docs build without a warning: no broken or private links.
+      - name: Docs
+        run: cargo doc --workspace --no-deps
+        env:
+          RUSTDOCFLAGS: -D warnings
+
   determinism:
     # Guards that are about the dependency graph rather than the code, so they only
     # need to run once.

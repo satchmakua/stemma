@@ -20,7 +20,7 @@
 //! abjad does, and a reader supplies the vowels from knowing the language. The
 //! failure mode this module exists to avoid is a tool that either (a) invents vowel
 //! signs so the round trip works, or (b) drops them silently so a user believes the
-//! spelling is complete. So [`write`] returns what it **could not** write alongside
+//! spelling is complete. So [`write()`] returns what it **could not** write alongside
 //! what it did, every time, and [`Written::is_lossy`] is a question with an answer.
 //!
 //! # Sound to sign, and one exception
@@ -92,9 +92,8 @@ impl GlyphRole {
     }
 }
 
-/// One stage of a glyph's life — the glyph analogue of a [`RuleApplicationTrace`].
-///
-/// [`RuleApplicationTrace`]: stem_soundchange::RuleApplicationTrace
+/// One stage of a glyph's life — the glyph analogue of a
+/// `stem_soundchange::RuleApplicationTrace`.
 ///
 /// # Why there is no year on it
 ///
@@ -664,7 +663,7 @@ fn glyph_form(script: &WritingSystem, glyph: &GlyphId) -> String {
 /// The same, with the inventory in hand so an unwritten sound can say whether it was
 /// **expected** to be unwritten.
 ///
-/// Split from [`write`] rather than folded into it because the answer needs the
+/// Split from [`write()`] rather than folded into it because the answer needs the
 /// phoneme's `kind`, and a `Root` does not carry one — the same reason
 /// `Lexicon::check_against_inventory` is a free function taking context rather than a
 /// method.
@@ -1034,6 +1033,11 @@ pub fn check_against_lexicon(
 ///
 /// Errors rather than guessing when the named script is absent: a language may have
 /// several, and quietly writing in the wrong one would be worse than saying so.
+///
+/// # Errors
+///
+/// Returns [`StemmaError::NotFound`] if the named script is absent, or, with no id, if
+/// the language has no script at all.
 pub fn resolve<'a>(scripts: &'a [WritingSystem], id: Option<&str>) -> Result<&'a WritingSystem> {
     match id {
         Some(wanted) => scripts
@@ -1052,6 +1056,11 @@ pub fn resolve<'a>(scripts: &'a [WritingSystem], id: Option<&str>) -> Result<&'a
 /// so an unqualified id can be ambiguous. When it is, this errors and names the scripts
 /// rather than picking one, the [`resolve`] discipline: tracing the wrong sign's
 /// biography would be worse than being asked which one.
+///
+/// # Errors
+///
+/// Returns [`StemmaError::NotFound`] if no script (or not the named one) has the glyph, or
+/// if several scripts use the id and none was named.
 pub fn resolve_glyph<'a>(
     scripts: &'a [WritingSystem],
     glyph: &str,

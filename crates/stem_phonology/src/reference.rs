@@ -563,6 +563,11 @@ pub fn lookup(bundle: FeatureBundle) -> Option<&'static ReferenceSegment> {
 }
 
 /// The bundle of a table row, parsed. Used by resolution and by the tests.
+///
+/// # Panics
+///
+/// If `row` is not an element of [`REFERENCE_SEGMENTS`]: rows are matched by address, so
+/// a copy of one does not count.
 pub fn bundle_of(row: &'static ReferenceSegment) -> FeatureBundle {
     parsed()
         .iter()
@@ -572,6 +577,11 @@ pub fn bundle_of(row: &'static ReferenceSegment) -> FeatureBundle {
 }
 
 /// The position of a row in [`REFERENCE_SEGMENTS`], for mint ordering.
+///
+/// # Panics
+///
+/// If `row` is not an element of [`REFERENCE_SEGMENTS`]: rows are matched by address, so
+/// a copy of one does not count.
 pub fn row_index(row: &'static ReferenceSegment) -> usize {
     REFERENCE_SEGMENTS
         .iter()

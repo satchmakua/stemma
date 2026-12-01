@@ -212,6 +212,10 @@ impl PhonemeInventory {
     }
 
     /// Looks a phoneme up by ID, erroring if absent.
+    ///
+    /// # Errors
+    ///
+    /// Returns [`stem_core::StemmaError::NotFound`] if no phoneme has that id.
     pub fn require(&self, id: &PhonemeId) -> stem_core::Result<&Phoneme> {
         self.get(id)
             .ok_or_else(|| stem_core::StemmaError::not_found("phoneme", id))

@@ -97,6 +97,11 @@ impl WeightedTemplate {
     }
 
     /// The parsed slots, or the first bad character with its position.
+    ///
+    /// # Errors
+    ///
+    /// Returns a [`TemplateError`] for an empty pattern, a symbol other than a slot letter, a
+    /// mix of vocal and signal slots, or no nucleus.
     pub fn slots(&self) -> Result<Vec<Slot>, TemplateError> {
         if self.pattern.is_empty() {
             return Err(TemplateError::Empty);

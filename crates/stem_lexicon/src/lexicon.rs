@@ -63,6 +63,7 @@ impl Lexicon {
         self.entries.iter_mut()
     }
 
+    /// Every entry, in stored order.
     pub fn iter(&self) -> std::slice::Iter<'_, WordEntry> {
         self.entries.iter()
     }
@@ -85,6 +86,10 @@ impl Lexicon {
     /// Looks an entry up by ID, erroring if absent.
     ///
     /// The never-swallow accessor, matching `PhonemeInventory::require`.
+    ///
+    /// # Errors
+    ///
+    /// Returns [`StemmaError::NotFound`] if no entry has that id.
     pub fn require(&self, id: &WordId) -> Result<&WordEntry> {
         self.get(id)
             .ok_or_else(|| StemmaError::not_found("word", id))

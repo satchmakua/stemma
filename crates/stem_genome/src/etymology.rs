@@ -39,6 +39,11 @@ use crate::LanguageGenome;
 /// Errors only if a segment escapes the inventory, which `lexicon.unknown_phoneme`
 /// already reports as an Error: rendering a missing segment as nothing would corrupt
 /// the word (`WordEntry::written`'s policy, unchanged).
+///
+/// # Errors
+///
+/// Returns [`StemmaError::NotFound`] if a segment of the word or of one of its parts is
+/// not in the inventory.
 pub fn render_etymology(genome: &LanguageGenome, entry: &WordEntry) -> Result<String> {
     if entry.bases.is_empty() {
         return Ok(String::new());

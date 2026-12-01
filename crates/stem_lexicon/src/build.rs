@@ -130,7 +130,7 @@ pub fn authored_word(
 /// the same reason (`docs/adr/0002`). `language` is needed only to scope the minted
 /// [`CognateSetId`]s.
 ///
-/// # Failure
+/// # Errors
 ///
 /// The body constructs a [`RootGenerator`] and propagates its error **and nothing
 /// else**. It deliberately does not call `inventory.validate()`:
@@ -193,6 +193,13 @@ pub fn build_proto_lexicon(
 /// **Ordinals are still sequential over *coined* words**, unchanged: word ids and
 /// cognate sets are per-language identities, and leaving numbered holes where a
 /// culture has no word would leak the built-in list's shape into every file.
+///
+/// # Errors
+///
+/// Returns [`StemmaError::Invalid`], carrying the report, if the inventory and
+/// phonotactics cannot generate roots.
+///
+/// [`StemmaError::Invalid`]: stem_core::StemmaError::Invalid
 pub fn build_shaped_lexicon(
     language: &LanguageId,
     inventory: &PhonemeInventory,

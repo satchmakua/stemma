@@ -24,6 +24,10 @@ use crate::markdown::{escape, fmt_err};
 ///
 /// No map, no sort, no float, no clock — the bytes are a function of the table
 /// alone (§9.4).
+///
+/// # Errors
+///
+/// Only a formatting failure, which writing into a `String` never produces.
 pub fn write_cognate_table_markdown(out: &mut String, table: &CognateTable) -> Result<()> {
     // Header: | Meaning | <name> | … |
     out.push_str("| Meaning");

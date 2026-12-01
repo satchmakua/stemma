@@ -43,6 +43,11 @@ pub enum Format {
 
 impl Format {
     /// Infers the format from a path's extension.
+    ///
+    /// # Errors
+    ///
+    /// Returns [`StemmaError::UnsupportedFormat`] for an extension other than `.ron` or
+    /// `.json`.
     pub fn from_path(path: impl AsRef<Path>) -> Result<Self> {
         let path = path.as_ref();
         match path
@@ -75,6 +80,12 @@ impl fmt::Display for Format {
 }
 
 /// Loads a value from a file, choosing the parser by extension.
+///
+/// # Errors
+///
+/// Returns [`StemmaError::UnsupportedFormat`] for an unknown extension,
+/// [`StemmaError::Io`] if the file cannot be read, and [`StemmaError::Parse`] if its text
+/// is not a valid `T`.
 pub fn load<T: DeserializeOwned>(path: impl AsRef<Path>) -> Result<T> {
     let path = path.as_ref();
     let format = Format::from_path(path)?;
@@ -93,6 +104,10 @@ pub fn load<T: DeserializeOwned>(path: impl AsRef<Path>) -> Result<T> {
 }
 
 /// Parses a value from a string in the given format.
+///
+/// # Errors
+///
+/// Returns [`StemmaError::Parse`] if the text is not a valid `T` in that format.
 pub fn load_str<T: DeserializeOwned>(text: &str, format: Format) -> Result<T> {
     let to_parse_error = |message: String| StemmaError::Parse {
         path: "<string>".to_owned(),
@@ -112,6 +127,10 @@ pub fn load_str<T: DeserializeOwned>(text: &str, format: Format) -> Result<T> {
 ///
 /// Output is always pretty-printed: project files are read, diffed, and reviewed
 /// by hand, and a one-line blob would make a fork diff unreadable.
+///
+/// # Errors
+///
+/// Returns [`StemmaError::Serialize`] if the value cannot be written in that format.
 pub fn to_string<T: Serialize>(value: &T, format: Format) -> Result<String> {
     let to_serialize_error = |message: String| StemmaError::Serialize {
         format: format.name(),
@@ -131,6 +150,12 @@ pub fn to_string<T: Serialize>(value: &T, format: Format) -> Result<String> {
 ///
 /// Creates parent directories if they are missing, so callers can write to
 /// `output/demo/coastal.ron` without preparing the tree first.
+///
+/// # Errors
+///
+/// Returns [`StemmaError::UnsupportedFormat`] for an unknown extension,
+/// [`StemmaError::Serialize`] if the value cannot be written, and [`StemmaError::Io`] if a
+/// directory cannot be created or the file cannot be written.
 pub fn save<T: Serialize>(path: impl AsRef<Path>, value: &T) -> Result<()> {
     let path = path.as_ref();
     let format = Format::from_path(path)?;

@@ -224,6 +224,12 @@ pub struct Finding {
 /// Checks one trigger against `genome`'s own history.
 ///
 /// Pure and RNG-free. It re-derives a measurement and stores nothing.
+///
+/// # Errors
+///
+/// Returns [`StemmaError::NotFound`] if the trigger names a morpheme that is not an affix
+/// of this language, and [`StemmaError::Invalid`] if the language's recorded rules cannot
+/// be re-run over the probes.
 pub fn check(genome: &LanguageGenome, trigger: &Trigger) -> Result<Finding> {
     match trigger {
         Trigger::CaseMarkerLost { morpheme } => {
@@ -406,6 +412,11 @@ fn case_marker_lost(genome: &LanguageGenome, affix: &Morpheme) -> Result<Finding
 /// Returns the daughter and a report. The report carries one Note per change, applied
 /// or not, because "why did this not fire?" is the question an author has when nothing
 /// happened — M10's diagnostic discipline, for grammar.
+///
+/// # Errors
+///
+/// Returns the first change's error from [`check`]: an unknown affix, or recorded rules
+/// that cannot be re-run.
 pub fn apply_shifts(
     genome: &LanguageGenome,
     changes: &SyntacticChangeSet,

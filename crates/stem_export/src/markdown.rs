@@ -13,6 +13,11 @@ use stem_genome::LanguageGenome;
 /// and its own gloss. A validator and an engine that disagree about whether a
 /// language works is the defect M1's review caught, and this is the second
 /// direction of it.
+///
+/// # Errors
+///
+/// Returns [`StemmaError::Invalid`] (`lexicon.no_gloss`) for an entry with no gloss, and
+/// [`StemmaError::NotFound`] for a segment the inventory does not hold.
 pub fn write_lexicon_markdown(out: &mut String, genome: &LanguageGenome) -> Result<()> {
     let inventory = &genome.phonemes;
 
